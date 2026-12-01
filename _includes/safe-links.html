@@ -1,0 +1,20 @@
+{%- comment -%}
+  Takes finished HTML (from Markdown) and turns any link or picture address that isn't
+  /..., #..., https://, http:// or mailto: into "#", whatever its capitals or spacing.
+  Usage: include safe-links.html html=some_html
+{%- endcomment -%}
+{%- assign zz_out = include.html -%}
+{%- assign zz_attrs = "href,src" | split: "," -%}
+{%- for zz_attr in zz_attrs -%}
+{%- assign zz_key = zz_attr | append: '="' -%}
+{%- assign zz_parts = zz_out | split: zz_key -%}
+{%- capture zz_rebuilt -%}{%- for zz_p in zz_parts -%}{%- if forloop.first -%}{{ zz_p }}{%- else -%}
+{%- assign zz_url = zz_p | split: '"' | first | default: "" -%}
+{%- assign zz_low = zz_url | downcase | strip | remove: " " | remove: "	" -%}
+{%- assign zz_c = zz_low | slice: 0 -%}{%- assign zz_c2 = zz_low | slice: 0, 2 -%}{%- assign zz_h7 = zz_low | slice: 0, 7 -%}{%- assign zz_h8 = zz_low | slice: 0, 8 -%}
+{%- if zz_c == "#" or zz_h8 == "https://" or zz_h7 == "http://" or zz_h7 == "mailto:" or zz_c == "/" and zz_c2 != "//" -%}{{ zz_key }}{{ zz_p }}
+{%- else -%}{{ zz_key }}#{{ zz_p | remove_first: zz_url }}{%- endif -%}
+{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign zz_out = zz_rebuilt -%}
+{%- endfor -%}
+{{- zz_out -}}

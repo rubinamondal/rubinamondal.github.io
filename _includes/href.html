@@ -1,8 +1,17 @@
 {%- comment -%}
-  Turns a link typed in the editor into a working address.
-  "/about.html" gets the site address in front; "https://...", "mailto:..." and "#..." stay as they are.
+  Turns a link typed in the editor into a safe, working address.
+  Allowed: "/about.html" (gets the site address in front), "#section", "https://...", "http://..." and "mailto:...".
+  Anything else (for example "javascript:") becomes "#", so a mistyped or malicious link can't run code.
   {email} is replaced by the email in Profile.
 {%- endcomment -%}
-{%- assign u = include.u | default: "" | strip | replace: "{email}", site.data.profile.email -%}
-{%- assign c = u | slice: 0 -%}
-{%- if c == "/" -%}{{ u | relative_url }}{%- else -%}{{ u }}{%- endif -%}
+{%- capture zz_em %}{% include email.html %}{% endcapture -%}
+{%- assign zz_u = include.u | default: "" | strip | replace: "{email}", zz_em -%}
+{%- assign zz_low = zz_u | downcase | remove: " " | remove: "	" -%}
+{%- assign zz_c = zz_u | slice: 0 -%}
+{%- assign zz_c2 = zz_u | slice: 0, 2 -%}
+{%- assign zz_h7 = zz_low | slice: 0, 7 -%}
+{%- assign zz_h8 = zz_low | slice: 0, 8 -%}
+{%- if zz_c == "/" and zz_c2 != "//" -%}{{ zz_u | relative_url | escape }}
+{%- elsif zz_c == "#" -%}{{ zz_u | escape }}
+{%- elsif zz_h8 == "https://" or zz_h7 == "http://" or zz_h7 == "mailto:" -%}{{ zz_u | escape }}
+{%- else -%}#{%- endif -%}

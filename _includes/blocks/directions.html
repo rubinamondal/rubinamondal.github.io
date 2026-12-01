@@ -1,10 +1,10 @@
 {%- comment -%} The lab's directions as cards. The directions are in "Lab directions". {%- endcomment -%}
 {%- assign s = include.s -%}
-<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap">
     {% include section-head.html label=s.label title=s.heading thread=s.thread %}
     <div class="directions">
-      {% for d in site.data.lab.directions %}<div class="direction"><h3>{{ d.title }}</h3><p>{{ d.text }}</p></div>{% endfor %}
+      {% for d in site.data.lab.directions %}<div class="direction"><h3>{{ d.title | escape }}</h3><p>{{ d.text | escape }}</p></div>{% endfor %}
     </div>
   </div>
 </section>

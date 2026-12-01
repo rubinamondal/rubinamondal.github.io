@@ -2,10 +2,10 @@
   <div class="wrap foot__grid">
     <div class="foot__id">
       <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-head"/></svg>
-      <p>{{ site.data.profile.name_first }} {{ site.data.profile.name_last }}<br><span>{{ site.data.profile.role }}</span></p>
+      <p>{{ site.data.profile.name_first | escape }} {{ site.data.profile.name_last | escape }}<br><span>{{ site.data.profile.role | escape }}</span></p>
     </div>
     <nav class="foot__nav" aria-label="Footer">
-      {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
+      {% for item in site.data.navigation %}<a href="{% include href.html u=item.url %}">{{ item.title | escape }}</a>{% endfor %}
     </nav>
     <div class="foot__meta">
       {% if site.data.site.footer_note and site.data.site.footer_note != "" %}<p>{% include fmt.html t=site.data.site.footer_note md=true %}</p>{% endif %}
@@ -15,8 +15,8 @@
   <!-- a lane of its own for the paw prints, so they never walk over the text -->
   <div class="paws" id="paws" aria-hidden="true"></div>
   <div class="wrap foot__base">
-    <span>© {{ site.time | date: "%Y" }} {{ site.data.profile.name_first }} {{ site.data.profile.name_last }}, {{ site.data.profile.based }}, India</span>
-    <span>{{ site.data.site.tagline }}</span>
+    <span>© {{ site.time | date: "%Y" | escape }} {{ site.data.profile.name_first | escape }} {{ site.data.profile.name_last | escape }}, {{ site.data.profile.based | escape }}, India</span>
+    <span>{{ site.data.site.tagline | escape }}</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

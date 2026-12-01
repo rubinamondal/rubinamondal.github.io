@@ -1,12 +1,12 @@
 {%- comment -%} About page opening: title, paragraph, a list of short facts, and a portrait. {%- endcomment -%}
 {%- assign s = include.s -%}
-<header class="about-head wrap"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<header class="about-head wrap"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="about-head__text">
-    {% if s.label and s.label != "" %}<span class="label">{{ s.label }}</span>{% endif %}
-    <h1 class="intro__title">{{ s.heading }}</h1>
+    {% if s.label and s.label != "" %}<span class="label">{{ s.label | escape }}</span>{% endif %}
+    <h1 class="intro__title">{{ s.heading | escape }}</h1>
     {% if s.lede and s.lede != "" %}<p class="intro__lede">{% include fmt.html t=s.lede md=true %}</p>{% endif %}
     {% if s.facts.size > 0 %}<dl class="facts">
-      {% for f in s.facts %}<div><dt>{{ f.label }}</dt><dd>{% if f.value == "{links}" %}{% include quick-links.html %}{% else %}{% include fmt.html t=f.value md=true %}{% endif %}</dd></div>
+      {% for f in s.facts %}<div><dt>{{ f.label | escape }}</dt><dd>{% if f.value == "{links}" %}{% include quick-links.html %}{% else %}{% include fmt.html t=f.value md=true %}{% endif %}</dd></div>
       {% endfor %}
     </dl>{% endif %}
   </div>

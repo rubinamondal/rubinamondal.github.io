@@ -1,6 +1,6 @@
 {%- comment -%} The research themes, each with a photo and its papers. The themes are in "Research themes". {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="themes-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="themes-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap themes">
     {% for t in site.data.research %}{% include research-card.html theme=t %}{% endfor %}
   </div>

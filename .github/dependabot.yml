@@ -1,0 +1,8 @@
+# Opens a pull request once a month when one of the GitHub Actions used to
+# publish the site has a new version, so security fixes aren't missed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -2,15 +2,15 @@
 {%- assign s = include.s -%}
 {%- assign dogs = site.data.publications | where: "thread", "dogs" -%}
 {%- assign fish = site.data.publications | where: "thread", "fish" -%}
-<section class="pubs-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="pubs-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap">
     <div class="pubbar">
       <div class="filters" role="group" aria-label="Show papers about">
-        <button type="button" id="f-all" data-f="all" aria-pressed="true">{{ s.all_label | default: "All" }} <sup>{{ site.data.publications.size }}</sup></button>
-        <button type="button" id="f-dogs" data-f="dogs" aria-pressed="false">{% include thread-glyph.html thread="dogs" %}{{ s.dogs_label | default: "Dogs" }} <sup>{{ dogs.size }}</sup></button>
-        <button type="button" id="f-fish" data-f="fish" aria-pressed="false">{% include thread-glyph.html thread="fish" %}{{ s.fish_label | default: "Fish" }} <sup>{{ fish.size }}</sup></button>
+        <button type="button" id="f-all" data-f="all" aria-pressed="true">{{ s.all_label | default: "All" | escape }} <sup>{{ site.data.publications.size | escape }}</sup></button>
+        <button type="button" id="f-dogs" data-f="dogs" aria-pressed="false">{% include thread-glyph.html thread="dogs" %}{{ s.dogs_label | default: "Dogs" | escape }} <sup>{{ dogs.size | escape }}</sup></button>
+        <button type="button" id="f-fish" data-f="fish" aria-pressed="false">{% include thread-glyph.html thread="fish" %}{{ s.fish_label | default: "Fish" | escape }} <sup>{{ fish.size | escape }}</sup></button>
       </div>
-      {% if s.link_text and s.link_text != "" %}<a class="link" href="{% include href.html u=s.link_url %}" target="_blank" rel="noopener">{{ s.link_text }}</a>{% endif %}
+      {% if s.link_text and s.link_text != "" %}<a class="link" href="{% include href.html u=s.link_url %}" target="_blank" rel="noopener">{{ s.link_text | escape }}</a>{% endif %}
     </div>
     <ol class="pubs" id="pubs">
       {% for p in site.data.publications %}{% include pub-item.html pub=p %}{% endfor %}

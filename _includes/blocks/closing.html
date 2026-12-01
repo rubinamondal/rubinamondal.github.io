@@ -1,8 +1,8 @@
 {%- comment -%} A boxed invitation to get in touch, with buttons. {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="closing" aria-labelledby="closing-h"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="closing" aria-labelledby="closing-h"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap"><div class="closing__in">
-    <h2 id="closing-h">{{ s.heading }}</h2>
+    <h2 id="closing-h">{{ s.heading | escape }}</h2>
     {% if s.text and s.text != "" %}<p>{% include fmt.html t=s.text md=true %}</p>{% endif %}
     {% include buttons.html buttons=s.buttons %}
   </div></div>

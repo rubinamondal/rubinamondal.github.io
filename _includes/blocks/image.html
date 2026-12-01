@@ -1,10 +1,10 @@
 {%- comment -%} One photograph across the page, with a caption. {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="image-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="image-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap">
     <figure class="image-sec__fig{% if s.size == 'narrow' %} narrow{% endif %}">
       {% include photo.html name=s.image alt=s.alt sizes="(min-width: 1024px) 80vw, 100vw" %}
-      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption }}</figcaption>{% endif %}
+      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption | escape }}</figcaption>{% endif %}
     </figure>
   </div>
 </section>

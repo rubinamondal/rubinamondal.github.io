@@ -1,10 +1,10 @@
 {%- comment -%} One large photograph with a caption, a quote and a cut-out dog resting on the line. {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="street"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="street"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap street__grid">
     <figure class="street__photo">
       {% include photo.html name=s.image alt=s.alt sizes="(min-width: 1024px) 70vw, 100vw" %}
-      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption }}</figcaption>{% endif %}
+      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption | escape }}</figcaption>{% endif %}
     </figure>
     <div class="street__note">
       {% if s.cutout and s.cutout != "" %}<div class="ledge"><img class="ledge__dog" src="{% include href.html u=s.cutout %}" alt="" width="798" height="800" loading="lazy" decoding="async"></div>{% endif %}
