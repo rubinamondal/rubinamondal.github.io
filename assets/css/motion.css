@@ -1,0 +1,24 @@
+/* MOTION: gentle scroll reveals, the plates being "laid down", and the switches that turn motion off.
+   Content is always visible at rest; motion only plays where the browser supports it. */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    :root:not(.calm) .plate .layer{animation:laydown linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+    :root:not(.calm) .chapter__text,:root:not(.calm) .theme,:root:not(.calm) .value,:root:not(.calm) .direction{animation:rvin linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@keyframes laydown{
+  from{transform:translate(calc(var(--z) * -6px), calc(14px + var(--z) * 16px)) rotate(calc((var(--z) - 1.5) * 2.2deg))}
+  to{transform:none}
+}
+@keyframes rvin{from{opacity:.2;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* Calm mode (footer button) and the system "reduce motion" setting switch everything off */
+:root.calm *,:root.calm *::before,:root.calm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+:root.calm .grain{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .grain{animation:none}
+}
+:root.calm .scene .draw{stroke-dashoffset:0}
+:root.calm .scene .pop{opacity:1}
+@media (prefers-reduced-motion:reduce){ .scene .draw{stroke-dashoffset:0} .scene .pop{opacity:1} }

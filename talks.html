@@ -1,0 +1,19 @@
+---
+layout: page
+title: Talks and service
+slug: talks
+permalink: /talks.html
+heading: Talks, outreach and service
+lede: Conference talks, organising work and peer review.
+description: "Conference talks, outreach, organising work and peer review by Rubina Mondal."
+---
+<section class="list-sec">
+  <div class="wrap two-col">
+    <div><h2 class="label list-h">Selected talks</h2>{% include ledger.html items=site.data.talks %}</div>
+    <div>
+      <h2 class="label list-h">Outreach and service</h2>{% include ledger.html items=site.data.service %}
+      <h2 class="label list-h list-h--gap">Reviewer for</h2>
+      <div class="journals">{% for j in site.data.reviewing %}<span>{{ j }}</span>{% endfor %}</div>
+    </div>
+  </div>
+</section>

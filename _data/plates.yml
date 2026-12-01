@@ -1,0 +1,96 @@
+# ------------------------------------------------------------------
+# FIELD PLATES: the paper-collage story on the About page.
+# Each chapter has words (title, years, text) and a plate (layers).
+#
+# Safe to change: title, years, text, alt, caption, link, and "src" of a layer.
+# Positions: x and y are % from the plate's top-left, w is % of the plate width,
+# r is rotation in degrees, z is depth (0 = back, 3 = front). Change in small steps.
+# Layer types: paper, photo, frame (photo with a white border), art (svg),
+#              marks (svg drawn in white), cloud (photo cut to a cloud), tape, label
+# Texts are DRAFTS for Rubina to rewrite.
+# ------------------------------------------------------------------
+- id: streams
+  number: I
+  title: Streams
+  years: 2013–2021
+  thread: fish
+  text: >-
+    My doctorate took me to the streams of central and eastern India. I sampled fish
+    communities across contrasting ecoregions and asked what shapes them: season, habitat
+    and the food web. Stable isotopes showed who eats what, and I compared regression and
+    machine-learning models to explain why some streams hold more species than others.
+  alt: >-
+    Paper collage. A black-and-white photograph of a pond sits in a white border above a strip of
+    pale blue tissue paper marked with a net pattern. Two drawn fish, far too large for the pond,
+    swim across it.
+  layers:
+    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: paper, src: strip-kraft.webp, x: 52, y: 3, w: 46, r: 7, z: 1}
+    - {type: frame, src: p17-pond-bw.webp, x: 9, y: 9, w: 70, r: -3, z: 1}
+    - {type: paper, src: strip-tissue.webp, x: -3, y: 55, w: 106, r: -2, z: 2, blend: multiply}
+    - {type: marks, src: marks-mesh.svg, x: 3, y: 61, w: 94, z: 2, opacity: 0.5}
+    - {type: marks, src: marks-dashes.svg, x: 10, y: 70, w: 70, z: 2, opacity: 0.8}
+    - {type: art, src: fish-big-ochre.svg, x: 40, y: 44, w: 64, r: -7, z: 3}
+    - {type: art, src: fish-big-tissue.svg, x: -6, y: 70, w: 38, r: 5, z: 3}
+    - {type: label, text: "Streams of central and eastern India", x: 8, y: 92, z: 3}
+- id: switch
+  number: II
+  title: The switch
+  years: "2021"
+  thread: both
+  text: >-
+    Fish taught me to count carefully and to model honestly. In 2021 I took those tools to an
+    animal that lives all around us. A diploma in animal protection law and a project with shelter
+    staff, run with the University of British Columbia, opened the door to the free-ranging dog.
+  alt: >-
+    Paper collage. A crowded school of drawn fish in rose, blue, ochre and charcoal all swim to the
+    left. In the middle, a black-and-white photograph of a dog's face looks straight out.
+  layers:
+    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: art, src: school-back.svg, x: 4, y: 3.5, w: 92, h: 93, z: 1, fit: cover}
+    - {type: photo, src: p05-face-bw.webp, x: 27, y: 33, w: 46, z: 2}
+    - {type: art, src: school-front.svg, x: 4, y: 3.5, w: 92, h: 93, z: 3, fit: cover}
+    - {type: label, text: "Odd one out", x: 8, y: 92, z: 3}
+- id: streets
+  number: III
+  title: Streets
+  years: 2021–now
+  thread: dogs
+  text: >-
+    At the Dog Lab, IISER Kolkata, I study the dogs of Indian streets, shelters and homes: who comes
+    into care, how adopted dogs behave at home, what cortisol says about stress, and how the
+    community feeders who look after them shape dog populations. Most of this science comes from
+    the Global North. I want it grounded here.
+  alt: >-
+    Paper collage. A black-and-white photograph of a black, white and tan street dog walks towards
+    us out of torn paper layers in sage, rose and charcoal, under an ochre paper sun. White tally
+    marks run along the charcoal street. The dog's head and tail rise above the edge of the sheet.
+  layers:
+    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: paper, src: sun-ochre.webp, x: 46, y: 6, w: 46, z: 1, blend: multiply}
+    - {type: paper, src: strip-sage.webp, x: -3, y: 42, w: 106, r: 2, z: 1}
+    - {type: paper, src: strip-rose.webp, x: -3, y: 54, w: 106, r: -1.5, z: 1}
+    - {type: paper, src: strip-charcoal.webp, x: -3, y: 64, w: 106, r: 1, z: 2}
+    - {type: marks, src: marks-tally.svg, x: 14, y: 78, w: 72, z: 2}
+    - {type: photo, src: p40-walking-bw.webp, x: 34, y: -9, w: 30, z: 3}
+    - {type: label, text: "IISER Kolkata campus", x: 8, y: 92, z: 3}
+- id: next
+  number: IV
+  title: Next
+  years: the lab I'm building
+  thread: dogs
+  link: /lab.html
+  link_text: Read about the lab I'm building
+  text: >-
+    I am building towards a lab of my own, where free-ranging dogs are a model system in their
+    own right: studied with the patience of natural history and the numbers of ecology.
+  alt: >-
+    Paper collage. A black-and-white cut-out portrait of Rubina, smiling. Above her, held on with
+    two strips of tape, a cloud-shaped colour photograph of a Kolkata street where a dog rests on a car roof.
+  layers:
+    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: cloud, src: p28-street-colour.webp, x: 5, y: 4, w: 90, h: 44, z: 1}
+    - {type: photo, src: rubina-bw.webp, x: 21, y: 37.5, w: 58, z: 2}
+    - {type: tape, src: tape.webp, x: 24, y: 41, w: 34, r: -9, z: 3}
+    - {type: tape, src: tape.webp, x: 52, y: 42, w: 30, r: 7, z: 3}
+    - {type: label, text: "A head full of streets", x: 8, y: 92, z: 3}

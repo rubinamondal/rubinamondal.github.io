@@ -1,0 +1,5 @@
+{% comment %} Usage: include section-head.html label="Research" title="Two threads" thread="dogs" id="x" {% endcomment %}
+<div class="sec-head"{% if include.id %} id="{{ include.id }}"{% endif %}>
+  <span class="label">{% if include.thread %}{% include thread-glyph.html thread=include.thread %}{% endif %}{{ include.label }}</span>
+  <h2>{{ include.title }}</h2>
+</div>
