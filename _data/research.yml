@@ -1,0 +1,45 @@
+# Research themes, shown on the Research page (and the home page doorways).
+# id: a short code. Papers with the same "theme" in publications.yml are listed under it.
+# photo: a file name from assets/images/photos (without -800.webp)
+- id: bond
+  thread: dogs
+  title: Adoption and the human–animal bond
+  photo: p37-leash
+  alt: A black-and-white dog lies in sand at night, its red leash running towards the camera.
+  label: A dog rests at night, its leash running to the camera
+  text: >-
+    What helps a free-ranging dog settle into a home? I study who adopts these dogs,
+    how adopted dogs behave at home, and how the bond with their people forms.
+  chips: [Human–animal bond, Adoption predictors, At-home behaviour]
+- id: shelters
+  thread: dogs
+  title: Shelters, stress and welfare
+  photo: p24-tug
+  alt: Seen from above, a beagle-type dog and a black-and-white dog play tug with a stick on dry grass.
+  label: Two dogs play tug with a stick
+  text: >-
+    Intake demographics, behaviour and stress physiology of dogs in Indian shelters,
+    with cortisol as a biomarker. Interviews with shelter staff across India bring the
+    everyday realities of rescue work into a welfare science that is mostly written in the Global North.
+  chips: [Cortisol biomarkers, Shelter and rescue, Welfare policy and law, Comparative cognition]
+- id: feeders
+  thread: dogs
+  title: Community feeders and dog populations
+  photo: p39-feeding
+  alt: A group of dogs eats together at the edge of thick greenery under banana plants.
+  label: Dogs share one meal from a feeder
+  text: >-
+    Many free-ranging dogs in India are fed every day by people in the neighbourhood.
+    I measure how these community feeders shape dog populations and behaviour.
+  chips: [Population dynamics, Feeding ecology, Community-based data]
+- id: fish
+  thread: fish
+  title: Freshwater fish communities
+  photo: p17-pond
+  alt: A pale dog sits in the grass at the edge of a pond, with trees and palms behind it.
+  label: At the water’s edge, early morning
+  text: >-
+    My doctoral research compared fish communities in streams of eastern and central India:
+    trophic ecology through stable isotopes, the drivers of alpha and beta diversity, and how
+    regression and machine-learning models compare at explaining community structure.
+  chips: [Stable isotope ecology, Alpha and beta diversity, Ecological statistics and ML, Stream ecoregions]

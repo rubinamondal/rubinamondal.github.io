@@ -1,0 +1,70 @@
+{% comment %} The signature drawing: one ink line from a stream with fish to a street with a resting dog. The dog's eye follows the pointer (assets/js/dog.js). {% endcomment %}
+<div class="scene" id="scene">
+        <svg id="sceneSvg" viewBox="0 0 1100 250" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A single ink line: a stream with small fish, rising onto a street where a free-ranging dog rests beside a food bowl.">
+          <!-- ripples + reeds -->
+          <path class="stroke thin river-c draw" pathLength="1" d="M40 222 q10 -3 20 0 t20 0 t20 0"/>
+          <path class="stroke thin river-c draw" pathLength="1" d="M270 232 q10 -3 20 0 t20 0 t20 0 t20 0"/>
+          <path class="stroke thin river-c draw" pathLength="1" d="M150 240 q8 -2 16 0 t16 0"/>
+          <!-- fish -->
+          <g class="swim" style="--d:13s;--dx:-70px"><g class="bob"><g class="fish" transform="translate(150 214) scale(1.1)"><path class="body" d="M0 0 C10 -8 26 -8 38 0 C26 8 10 8 0 0 Z M38 0 L48 -7 L45.5 0 L48 7 Z"/><circle class="eye" cx="7" cy="-1.5" r="1.4"/><path class="body" d="M14 -5 C17 -2 17 2 14 5" style="fill:none"/></g></g></g>
+          <g class="swim" style="--d:17s;--dx:90px"><g class="bob"><g class="fish" transform="translate(330 236) scale(-.8 .8)"><path class="body" d="M0 0 C10 -8 26 -8 38 0 C26 8 10 8 0 0 Z M38 0 L48 -7 L45.5 0 L48 7 Z"/><circle class="eye" cx="7" cy="-1.5" r="1.4"/></g></g></g>
+          <g class="swim" style="--d:11s;--dx:-50px"><g class="bob"><g class="fish" transform="translate(420 218) scale(.62)"><path class="body" d="M0 0 C10 -8 26 -8 38 0 C26 8 10 8 0 0 Z M38 0 L48 -7 L45.5 0 L48 7 Z"/><circle class="eye" cx="7" cy="-1.5" r="1.5"/></g></g></g>
+
+          <!-- the one line -->
+          <path class="stroke draw" pathLength="1" d="M0 202 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 C500 202 512 196 522 188 C534 178 546 176 566 176 L1100 176"/>
+          <!-- bank: reeds and pebbles -->
+          <path class="stroke draw d3" pathLength="1" d="M508 197 C506 182 503 172 494 160 M516 192 C517 178 520 167 528 156 M523 187 C524 179 526 173 531 168"/>
+          <ellipse class="occ stroke pop" style="animation-delay:2.2s" cx="545" cy="173" rx="7" ry="3.2"/>
+          <ellipse class="occ stroke pop" style="animation-delay:2.3s" cx="556" cy="174" rx="4" ry="2.2"/>
+          <!-- kerb joints -->
+          <path class="stroke thin draw d3" pathLength="1" d="M610 176 v10 M790 176 v10 M970 176 v10"/>
+          <!-- a marigold on the street -->
+          <g class="pop" style="animation-delay:2.6s" transform="translate(880 171)">
+            <circle r="5.5" class="gold" opacity=".35"/><circle r="3.2" class="gold"/>
+          </g>
+          <!-- feeder's bowl -->
+          <path class="stroke occ draw d2" pathLength="1" d="M640 162 L688 162 L681 176 L647 176 Z M638 162 L690 162"/>
+          <path class="stroke thin draw d3" pathLength="1" d="M652 158 q6 -6 12 0 q6 -6 12 0"/>
+
+          <!-- the dog, resting, facing the bowl -->
+          <g class="dog" id="dog" transform="translate(720 176)">
+            <!-- far ear -->
+            <path class="stroke occ draw d2" pathLength="1" d="M70 -138 L82 -160 L88 -134"/>
+            <!-- tail (sickle curl, typical of Indian pariah dogs) -->
+            <g transform="translate(250 -60)"><g class="tail"><path class="stroke draw d2" pathLength="1" d="M0 0 C18 -12 30 -38 18 -58 C10 -70 -2 -64 2 -52"/></g></g>
+            <!-- body -->
+            <path class="stroke occ draw d2" pathLength="1" d="M52 -86 C40 -90 20 -97 4 -103 C-3 -106 -5 -110 -3 -113 C1 -118 14 -121 30 -124 C40 -128 50 -136 58 -140 L62 -166 L78 -142 C88 -134 97 -120 101 -105 C130 -94 186 -92 222 -82 C250 -74 262 -50 258 -28 C255 -12 242 -2 224 0 L150 0 L80 0 C58 0 30 0 14 0 C4 0 2 -7 10 -9 C26 -12 48 -14 64 -18 C70 -38 60 -64 52 -86 Z"/>
+            <!-- near ear as its own piece so it can twitch -->
+            <g class="ear near"><path class="stroke occ draw d2" pathLength="1" d="M58 -140 L62 -166 L78 -142"/></g>
+            <!-- haunch and hind paw -->
+            <path class="stroke draw d3" pathLength="1" d="M196 -2 C192 -36 214 -58 244 -52"/>
+            <path class="stroke draw d3" pathLength="1" d="M196 0 C186 -4 176 -4 168 -1"/>
+            <!-- front leg crease -->
+            <path class="stroke thin draw d3" pathLength="1" d="M64 -18 C84 -16 104 -12 118 -6"/>
+            <!-- extra detail: inner ear, brow, cheek, chest fur, shoulder, toes -->
+            <path class="stroke thin draw d3" pathLength="1" d="M64 -146 L66 -158 L72 -146"/>
+            <path class="stroke thin draw d3" pathLength="1" d="M27 -124 C31 -127 37 -127 41 -124"/>
+            <path class="stroke thin draw d3" pathLength="1" d="M36 -104 C42 -101 46 -97 49 -92"/>
+            <path class="stroke thin draw d3" pathLength="1" d="M57 -74 l-6 3 M60 -61 l-6 3 M62 -48 l-5 3"/>
+            <path class="stroke thin draw d3" pathLength="1" d="M108 -92 C118 -74 118 -50 108 -30"/>
+            <path class="stroke thin draw d3" pathLength="1" d="M8 -8 l2 7 M14 -10 l2 8"/>
+            <path class="stroke thin draw d3" pathLength="1" d="M176 -2 l-1 -5 M184 -3 l-1 -5"/>
+            <circle class="pop" style="animation-delay:2.5s;fill:var(--ink)" cx="11" cy="-106" r=".9"/>
+            <circle class="pop" style="animation-delay:2.5s;fill:var(--ink)" cx="15" cy="-108.5" r=".9"/>
+            <circle class="pop" style="animation-delay:2.5s;fill:var(--ink)" cx="16" cy="-104" r=".9"/>
+            <!-- mouth -->
+            <path class="stroke thin draw d3" pathLength="1" d="M2 -103 C10 -99 20 -98 28 -101"/>
+            <!-- collar (community dogs in Kolkata often wear one from their feeders) -->
+            <path class="gold-s pop" style="animation-delay:3s" d="M55 -92 C70 -97 86 -102 99 -108"/>
+            <circle class="gold pop" style="animation-delay:3.1s" cx="66" cy="-88" r="3.6"/>
+            <!-- nose -->
+            <circle class="pop" style="animation-delay:2.4s;fill:var(--ink)" cx="-3" cy="-112" r="2.8"/>
+            <!-- eye -->
+            <g class="pop" style="animation-delay:2.6s" transform="translate(34 -116)">
+              <g class="lid"><ellipse rx="4.2" ry="3.4" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><circle id="pupil" r="2.2" style="fill:var(--ink)"/></g>
+            </g>
+          </g>
+        </svg>
+  <span class="scene__cap cap-a mono">Streams, 2013–2021</span>
+  <span class="scene__cap cap-b mono">Streets, 2021–now</span>
+</div>
