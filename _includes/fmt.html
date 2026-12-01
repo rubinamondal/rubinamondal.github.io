@@ -1,0 +1,12 @@
+{%- comment -%}
+  Words typed in the editor, with a few shortcuts:
+  {now} {based} {languages} {email} {credit} {papers} are filled in from Profile and Publications.
+  With md=true: *word* underlines a word in marigold (dogs), **word** in river blue (fish),
+  and [text](/page.html) makes a link.
+{%- endcomment -%}
+{%- assign me = site.data.profile -%}
+{%- assign n = site.data.publications.size | append: "" -%}
+{%- assign t = include.t | default: "" | replace: "{now}", me.now | replace: "{based}", me.based | replace: "{languages}", me.languages | replace: "{email}", me.email | replace: "{credit}", me.photo_credit | replace: "{papers}", n -%}
+{%- if include.md -%}
+{{- t | markdownify | strip | remove: "<p>" | remove: "</p>" | replace: "<strong>", '<span class="fishword">' | replace: "</strong>", "</span>" | replace: "<a href", '<a class="link" href' -}}
+{%- else -%}{{- t -}}{%- endif -%}

@@ -1,0 +1,13 @@
+{%- comment -%} A large paragraph beside a photograph. {%- endcomment -%}
+{%- assign s = include.s -%}
+<section class="lab-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap lab">
+    <div class="lab__vision">
+      <p class="lab__lede">{% include fmt.html t=s.text md=true %}</p>
+    </div>
+    {% if s.image and s.image != "" %}<figure class="lab__photo">
+      {% include photo.html name=s.image alt=s.alt sizes="(min-width: 1024px) 34vw, 100vw" %}
+      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption }}</figcaption>{% endif %}
+    </figure>{% endif %}
+  </div>
+</section>

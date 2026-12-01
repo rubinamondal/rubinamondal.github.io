@@ -1,0 +1,28 @@
+{%- comment -%} Home page opening: status badge, name, one paragraph, facts, links and buttons. {%- endcomment -%}
+{%- assign s = include.s -%}{%- assign me = site.data.profile -%}
+<section class="hero"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap">
+    <div class="hero__top">
+      {% if s.show_status != false and me.status.show %}<a class="status" href="{% include href.html u=s.status_url %}"><i aria-hidden="true"></i><span><b>{{ me.status.text }}</b>{% if me.status.detail %}<span class="status__d">, {{ me.status.detail }}</span>{% endif %}</span></a>{% endif %}
+      <span class="label hero__coords" aria-hidden="true">{{ me.coordinates }}</span>
+    </div>
+    <div class="hero__grid">
+      <h1 class="name" aria-label="{{ me.name_first }} {{ me.name_last }}">
+        <span class="ln"><span>{{ me.name_first }}</span></span>
+        <span class="ln"><span><em>{{ me.name_last }}</em><i class="dot" aria-hidden="true"></i></span></span>
+      </h1>
+      <div class="hero__body">
+        <p class="lede">{% include fmt.html t=s.lede md=true %}</p>
+        <div class="hero__side">
+          {% if s.facts.size > 0 %}<dl class="meta">
+            {% for m in s.facts %}<dt>{{ m.label }}</dt><dd>{% include fmt.html t=m.value md=true %}</dd>
+            {% endfor %}
+          </dl>{% endif %}
+          {% if s.show_links != false %}{% include quick-links.html %}{% endif %}
+          {% include buttons.html buttons=s.buttons %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">{% include hero-line.html %}</div>
+</section>

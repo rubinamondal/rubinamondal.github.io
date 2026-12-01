@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% comment %}
+  Builds a page from its sections, in order. Each page lives in the "pages" folder, and each
+  section type has its own file in _includes/blocks. Sections marked "hidden" are skipped.
+{% endcomment %}
+{% for s in page.sections %}{% unless s.hidden %}{% assign block = 'blocks/' | append: s.type | append: '.html' %}
+{% include {{ block }} s=s %}
+{% endunless %}{% endfor %}
+{{ content }}

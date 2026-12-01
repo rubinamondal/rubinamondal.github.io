@@ -6,8 +6,10 @@
 {% assign dir = '/assets/images/' %}
 <div class="plate" role="img" aria-label="{{ pl.alt | strip }}">
   {% for l in pl.layers %}
+    {% assign first = l.src | slice: 0 %}
+    {% if first == '/' %}{% assign src = l.src | relative_url %}{% else %}
     {% assign folder = 'plates/' %}{% if l.type == 'paper' or l.type == 'tape' %}{% assign folder = 'papers/' %}{% endif %}
-    {% assign src = dir | append: folder | append: l.src | relative_url %}
+    {% assign src = dir | append: folder | append: l.src | relative_url %}{% endif %}
     {% capture pos %}--x:{{ l.x | default: 0 }}%;--y:{{ l.y | default: 0 }}%;--w:{{ l.w | default: 100 }}%;--r:{{ l.r | default: 0 }}deg;--z:{{ l.z | default: 0 }};--i:{{ forloop.index0 }};{% if l.h %}--h:{{ l.h }}%;{% endif %}{% if l.opacity %}opacity:{{ l.opacity }};{% endif %}{% endcapture %}
     {% if l.type == 'label' %}
       <span class="layer layer--label" style="{{ pos }}" aria-hidden="true">{{ l.text }}</span>

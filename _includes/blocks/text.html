@@ -1,0 +1,9 @@
+{%- comment -%} A free text section: a label, a heading, paragraphs (Markdown) and buttons. {%- endcomment -%}
+{%- assign s = include.s -%}
+<section class="text-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap"><div class="narrow">
+    {% if s.heading and s.heading != "" %}{% include section-head.html label=s.label title=s.heading thread=s.thread %}{% endif %}
+    {% if s.body and s.body != "" %}<div class="prose">{% capture b %}{% include fmt.html t=s.body %}{% endcapture %}{{ b | markdownify | replace: "<a href", '<a class="link" href' }}</div>{% endif %}
+    {% include buttons.html buttons=s.buttons %}
+  </div></div>
+</section>

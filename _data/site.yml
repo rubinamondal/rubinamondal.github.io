@@ -1,0 +1,7 @@
+# Words that appear on every page, in the top bar and the footer.
+header_button:
+  text: Get in touch
+  url: /contact.html
+home_link: Home
+footer_note: "Photographs by {credit}. Drawings and paper collages made for this site."
+tagline: Drawn in one line, from stream to street

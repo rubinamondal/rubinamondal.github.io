@@ -1,0 +1,20 @@
+{%- comment -%}
+  Lists with a year on the right (talks, grants, teaching...), in one narrow column or two columns.
+  Each group shows one list: from a data file, or items typed right here (source: custom).
+{%- endcomment -%}
+{%- assign s = include.s -%}
+<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap{% if s.layout == 'two' %} two-col{% endif %}">{% if s.layout != 'two' %}<div class="narrow">{% endif %}
+    {% for c in s.columns %}{% if s.layout == 'two' %}<div>{% endif %}
+      {% for g in c.groups %}
+      {% if g.heading and g.heading != "" %}<h2 class="label list-h{% unless forloop.first %} list-h--gap{% endunless %}">{{ g.heading }}</h2>{% endif %}
+      {% case g.source %}
+      {% when "reviewing" %}<div class="journals">{% for j in site.data.reviewing %}<span>{{ j.name }}</span>{% endfor %}</div>
+      {% when "skills" %}<div class="toolkit toolkit--stack">{% for k in site.data.skills %}<div><h3 class="label">{{ k.group }}</h3><ul>{% for i in k.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+      {% when "custom" %}{% include ledger.html items=g.items %}
+      {% else %}{% assign rows = site.data[g.source] %}{% include ledger.html items=rows %}
+      {% endcase %}
+      {% endfor %}
+    {% if s.layout == 'two' %}</div>{% endif %}{% endfor %}
+  {% if s.layout != 'two' %}</div>{% endif %}</div>
+</section>

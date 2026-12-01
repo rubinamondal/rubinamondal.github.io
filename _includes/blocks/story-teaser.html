@@ -1,0 +1,20 @@
+{%- comment -%} A paper plate beside a short text, a button and the latest news. {%- endcomment -%}
+{%- assign s = include.s -%}
+<section class="tease"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap tease__grid">
+    {% assign pl = site.data.plates | where: "id", s.plate | first %}{% if pl %}
+    <a class="tease__plate" href="{% include href.html u=s.button_url %}" aria-label="{{ s.plate_label | default: s.heading }}">
+      {% include plate.html plate=pl %}
+    </a>{% endif %}
+    <div class="tease__text">
+      {% if s.label and s.label != "" %}<span class="label">{{ s.label }}</span>{% endif %}
+      <h2>{{ s.heading }}</h2>
+      <p>{% include fmt.html t=s.text md=true %}</p>
+      {% if s.button_text and s.button_text != "" %}<a class="btn" href="{% include href.html u=s.button_url %}">{{ s.button_text }}</a>{% endif %}
+      {% if s.news_count > 0 %}<div class="news">
+        <span class="label">{{ s.news_label | default: "Recent" }}</span>
+        <ul>{% for n in site.data.news limit: s.news_count %}<li><span class="mono">{{ n.date }}</span><span>{{ n.text }}</span></li>{% endfor %}</ul>
+      </div>{% endif %}
+    </div>
+  </div>
+</section>
