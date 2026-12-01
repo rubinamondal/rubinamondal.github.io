@@ -8,7 +8,7 @@
       {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
     </nav>
     <div class="foot__meta">
-      <p>Photographs by {{ site.data.profile.photo_credit }}. Drawings and paper collages made for this site.</p>
+      {% if site.data.site.footer_note and site.data.site.footer_note != "" %}<p>{% include fmt.html t=site.data.site.footer_note md=true %}</p>{% endif %}
       <button class="calm" id="calmBtn" type="button" aria-pressed="false">Calm mode: off</button>
     </div>
   </div>
@@ -16,7 +16,7 @@
   <div class="paws" id="paws" aria-hidden="true"></div>
   <div class="wrap foot__base">
     <span>© {{ site.time | date: "%Y" }} {{ site.data.profile.name_first }} {{ site.data.profile.name_last }}, {{ site.data.profile.based }}, India</span>
-    <span>Drawn in one line, from stream to street</span>
+    <span>{{ site.data.site.tagline }}</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

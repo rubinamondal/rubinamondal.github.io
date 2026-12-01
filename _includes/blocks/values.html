@@ -1,0 +1,10 @@
+{%- comment -%} A few short principles, side by side. {%- endcomment -%}
+{%- assign s = include.s -%}
+<section class="values-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap">
+    {% include section-head.html label=s.label title=s.heading thread=s.thread %}
+    <div class="values">
+      {% for v in s.items %}<div class="value"><h3>{{ v.title }}</h3><p>{% include fmt.html t=v.text md=true %}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>

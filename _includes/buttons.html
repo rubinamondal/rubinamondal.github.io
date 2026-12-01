@@ -1,0 +1,9 @@
+{%- comment -%} A row of buttons. Each has text, url and style (solid or outline). wrap="" leaves out the row. {%- endcomment -%}
+{%- assign w = include.wrap | default: "btns" -%}
+{%- if include.buttons and include.buttons.size > 0 -%}
+{%- if include.wrap != "" %}<div class="{{ w }}">{% endif -%}
+{%- for b in include.buttons %}
+<a class="btn{% if b.style == 'solid' %} btn--solid{% endif %}" href="{% include href.html u=b.url %}">{{ b.text }}</a>
+{%- endfor -%}
+{%- if include.wrap != "" %}</div>{% endif -%}
+{%- endif -%}

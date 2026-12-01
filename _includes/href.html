@@ -1,0 +1,8 @@
+{%- comment -%}
+  Turns a link typed in the editor into a working address.
+  "/about.html" gets the site address in front; "https://...", "mailto:..." and "#..." stay as they are.
+  {email} is replaced by the email in Profile.
+{%- endcomment -%}
+{%- assign u = include.u | default: "" | strip | replace: "{email}", site.data.profile.email -%}
+{%- assign c = u | slice: 0 -%}
+{%- if c == "/" -%}{{ u | relative_url }}{%- else -%}{{ u }}{%- endif -%}

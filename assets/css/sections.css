@@ -96,3 +96,12 @@ main > section.hero{padding-block:clamp(28px,5vh,64px) 0}
 .cv-pubs__yr{color:var(--ink-2);font-variant-numeric:tabular-nums;padding-top:2px}
 .cv-pubs i{font-family:var(--f-display);font-size:1.06em}
 @media (max-width:640px){ .cv-pubs li{grid-template-columns:minmax(0,1fr);gap:4px} }
+
+/* Free sections added in the content editor: "Text" and "Photograph" */
+.prose{max-width:66ch}
+.prose > * + *{margin-top:1em}
+.prose h2,.prose h3{font-size:var(--step-1);margin-top:1.6em}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose a{text-decoration-thickness:1px;text-underline-offset:3px}
+.text-sec .btns{margin-top:var(--space-4)}
+.image-sec__fig img{display:block;width:100%;max-height:85vh;object-fit:cover;border-radius:3px}
