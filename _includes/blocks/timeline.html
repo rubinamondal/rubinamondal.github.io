@@ -1,0 +1,9 @@
+{%- comment -%} Education and career. The steps themselves are in "Education and career". {%- endcomment -%}
+{%- assign s = include.s -%}
+<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap">
+    {% include buttons.html buttons=s.buttons wrap="cv-actions" %}
+    {% include section-head.html label=s.label title=s.heading thread=s.thread %}
+    {% include timeline.html %}
+  </div>
+</section>

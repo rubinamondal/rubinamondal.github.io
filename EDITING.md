@@ -1,60 +1,95 @@
 # How to edit this website
 
-You don't need to know how to code. Almost everything you will want to change is plain text
-in a few files. Edit them on github.com, save ("Commit changes"), and the site updates in about a minute.
+You don't need to know how to code. Every word, link and picture on the site can be changed in a
+content editor, **Pages CMS**, with forms instead of files. Each time you press **Save**, the change goes
+straight to the `main` branch on GitHub and the site updates in about a minute.
 
-## The golden rule
+## Log in (first time)
 
-**Words and lists live in `_data/`. Pages live in the top folder. Design lives in `assets/css/`.**
-If you only touch `_data/`, you can't break the design.
+1. Go to **https://app.pagescms.org** and choose **Sign in with GitHub**.
+2. The first time, it asks to install the **Pages CMS** app on GitHub. Choose *Only select repositories*,
+   pick `rubinamondal/rubinamondal.github.io`, and install.
+3. Open the repository from the list. The branch is `main`.
 
-## How to edit a file on github.com
+## What you'll see in the sidebar
 
-1. Open the repository on github.com and click the file, for example `_data/news.yml`.
-2. Click the pencil icon (Edit this file).
-3. Make your change. Keep the spaces at the start of each line exactly as they are.
-4. Click **Commit changes**, add a short note such as "Add new paper", and confirm.
-5. Wait about a minute and refresh the website.
-
-## Where things are
-
-| I want to change… | Edit this file |
+| Sidebar | What it changes |
 |---|---|
-| Email, Google Scholar, ORCID, LinkedIn, the "Open to Work" badge (these links also make the link row on Home and About) | `_data/profile.yml` |
-| The menu | `_data/navigation.yml` |
-| Papers | `_data/publications.yml` |
-| News on the home page | `_data/news.yml` |
-| The four story plates on the About page (words and pictures) | `_data/plates.yml` |
-| About page intro and "Three things I hold to" | `_data/about.yml` |
-| Research themes | `_data/research.yml` |
-| The lab I'm building, and the research question and "next five years" at the top of Research | `_data/lab.yml` (`question`, `directions`) |
-| The "Hiring, collaborating, or looking for a speaker?" ending on Home and Research | `_includes/closing.html` |
-| Education and career | `_data/timeline.yml` |
-| Grants, teaching, talks, service, journals reviewed for, skills | `_data/grants.yml`, `teaching.yml`, `talks.yml`, `service.yml`, `reviewing.yml`, `skills.yml` |
-| Colours and fonts | `assets/css/tokens.css` (top of the file) |
+| **Pages** | Every page on the site. Each page is a list of **sections**, top to bottom. |
+| **On every page → Profile** | Name, email, current position, the "Open to Work" badge, Google Scholar / ORCID / LinkedIn links, photographer |
+| **On every page → Menu** | The menu links, and which ones show in the top bar |
+| **On every page → Top bar and footer** | The "Get in touch" button, the footer note and the last line |
+| **On every page → Site name and description** | The name in browser tabs, and the text search engines show |
+| **Lists and records** | Publications, research themes, education and career, story plates, news, lab directions, talks, service, teaching, grants, journals reviewed for, skills |
+| **Media** | All pictures. Upload new ones here or from any picture box. |
+
+## Working with sections
+
+Open a page, for example **Pages → About**. Under **Sections** you'll find each part of the page.
+
+- **Edit** words: click a section to open it.
+- **Reorder**: drag a section up or down.
+- **Hide for a while**: turn on *Hide this section*. It stays saved but leaves the page.
+- **Add**: press **+** under the list and choose a kind of section. *Text* and *Photograph* are free
+  sections you can put on any page.
+- **Delete**: use the section's menu. (Hiding is safer if you might want it back.)
+
+## Shortcuts you can type
+
+These work in most text boxes, so the same fact is only written once:
+
+| Type | Shows |
+|---|---|
+| `{now}` | Your current position, from Profile |
+| `{based}`, `{languages}`, `{email}` | From Profile |
+| `{credit}` | The photographer's name, from Profile |
+| `{papers}` | The number of papers in Publications |
+| `[words](/about.html)` | A link |
+| `*dogs*` | Underlines the word in marigold (the dog colour) |
+| `**fish**` | Underlines the word in river blue (the fish colour) |
+
+For a link, a page on this site starts with `/`, such as `/cv.html` or `/about.html#story`.
+`mailto:{email}` makes an email link.
 
 ## Common tasks
 
-**Add a paper.** Open `_data/publications.yml`. Copy a whole block, from `- year:` down to `status:`, paste it
-at the top of the list, and change the words. Put the DOI without `https://doi.org/`.
-`thread` is `dogs` or `fish`. `theme` links it to a research theme (`bond`, `shelters`, `feeders` or `fish`).
+**Add a paper.** *Lists and records → Publications*, press **+**, fill in the boxes, and drag it to the top
+(newest first). Put the DOI without `https://doi.org/`. *Research theme* lists it under a theme on the
+Research page (`bond`, `shelters`, `feeders` or `fish`).
 
-**Add news.** Open `_data/news.yml`, copy one item to the top and edit it. The home page shows the first three.
+**Add news.** *Lists and records → News*, add an item and drag it to the top. The home page shows
+as many as its section says (3).
 
-**Swap a photo.** Upload the new photo to `assets/images/photos/` with the same name as the old one,
-in two sizes ending in `-800.webp` and `-1600.webp`. Or upload new names and change the `photo:` line in the data file.
+**Swap a photo.** Open the section, click the picture and upload a new one. For the sharpest result,
+make two copies named `name-1600.webp` and `name-800.webp` (1600 and 800 pixels wide), upload both to
+`assets/images/photos`, and pick the `-1600` one. A single JPG also works.
+Always fill in *Description of the picture*.
 
-**Change or hide the "Open to Work" badge.** In `_data/profile.yml`, edit `text` and `detail` (the grey words after it, hidden on phones), or change `show: true` to `show: false`.
+**Add a page.** *Pages → Add a page*. Give it a title and an address such as `/outreach.html`,
+add sections, and save. Then add it to *Menu* so people can find it.
+Turn off *Published* to keep a page as a draft.
 
-**Change a story plate's words.** In `_data/plates.yml`, edit `title`, `years`, `text` and `alt`.
-Leave the `layers` alone unless you want to move pictures. If you do, change `x`, `y` or `w` by small amounts (1–3).
+**Change or hide the "Open to Work" badge.** *Profile → The "Open to Work" badge*.
 
-## YAML tips (for `.yml` files)
+## If something goes wrong
 
-- Indentation matters. Use spaces, never tabs.
-- If a line contains a colon `:` in the text, wrap the text in double quotes.
-- If the site stops updating after an edit, GitHub shows a red cross next to your commit.
-  Open it to see the line with the problem, or undo your last change.
+Every save is a commit on GitHub, so nothing is ever lost. On github.com, open the repository,
+click **Commits**, open the change, and GitHub shows exactly what changed. A red cross next to a
+commit means the site couldn't build: undo that change in the editor, or ask for help.
+
+## For the curious: where things live in the code
+
+| Folder or file | What it holds |
+|---|---|
+| `pages/` | One file per page: its title, address and list of sections |
+| `_data/` | The lists and records, and Profile |
+| `_includes/blocks/` | How each kind of section is drawn, one file per kind |
+| `.pages.yml` | The editor's settings: which boxes it shows for each file |
+| `assets/css/tokens.css` | Colours and fonts |
+
+You can still edit any of these on github.com with the pencil icon. Note that the editor rewrites a
+file when it saves it, so comments (lines starting with `#`) inside `_data/` files may disappear.
+That's expected.
 
 ## Preview on your own computer (optional)
 

@@ -1,13 +1,5 @@
-# The lab I'm building. DRAFT TEXT for Rubina to rewrite in her own words.
-# question: one sentence, shown at the top of the Research page.
-question: >-
-  How do free-ranging dogs cope as their lives move between street, shelter and home,
-  and what can the people around them do to make those lives better?
-vision: >-
-  Free-ranging dogs live alongside people across South Asia, yet most of what we know about
-  dog behaviour and welfare comes from pet dogs in the Global North. I want to build a lab
-  that studies free-ranging dogs as a model system in their own right: their natural history,
-  behavioural ecology, physiology and welfare, measured with the care of a field ecologist.
+# The lab I'm building: its directions for the next five years.
+# Shown as a list on the Research page and as cards on the Lab page.
 directions:
   - title: Natural history on the street
     text: How free-ranging dogs use space, form groups, raise pups and share streets with people, recorded through long-term, individual-based fieldwork.
@@ -17,10 +9,3 @@ directions:
     text: Community feeders, adopters and shelter workers, and how their choices shape dog populations, behaviour and welfare.
   - title: Ecology's toolkit for welfare science
     text: Models from community ecology, machine learning and reproducible open data, brought to welfare questions.
-builds_on: >-
-  The Dog Lab at IISER Kolkata showed how much free-ranging dogs can teach us about behaviour.
-  My lab will add welfare physiology, the move from street to shelter to home, and the
-  quantitative toolkit of my doctoral work on stream fish communities.
-who: >-
-  I'd like to hear from students and collaborators who enjoy fieldwork, careful numbers and
-  talking with people, in India and beyond.

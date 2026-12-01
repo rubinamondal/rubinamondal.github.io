@@ -1,0 +1,7 @@
+{%- comment -%} Two paper dogs peek in from the edges, around a link. {%- endcomment -%}
+{%- assign s = include.s -%}
+<section class="end-sec"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap">
+    {% include peekers.html kicker=s.kicker title=s.heading cta=s.button_text href=s.url %}
+  </div>
+</section>

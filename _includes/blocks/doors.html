@@ -1,0 +1,17 @@
+{%- comment -%} Cards that lead into the site. {papers} in a title shows the number of papers. {%- endcomment -%}
+{%- assign s = include.s -%}
+{%- capture num %}<b class="door__num">{{ site.data.publications.size }}</b>{% endcapture -%}
+<section class="doors" aria-labelledby="doors-h"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap">
+    <h2 class="sr-only" id="doors-h">{{ s.heading | default: "Start here" }}</h2>
+    <div class="doors__grid">
+      {% for d in s.cards %}
+      <a class="door{% if d.colour == 'dogs' or d.colour == 'lab' %} door--{{ d.colour }}{% endif %}" href="{% include href.html u=d.url %}">
+        <span class="label">{% if d.icons == "dogs" or d.icons == "both" %}{% include thread-glyph.html thread="dogs" %}{% endif %}{% if d.icons == "fish" or d.icons == "both" %}{% include thread-glyph.html thread="fish" %}{% endif %}{{ d.label }}</span>
+        {% assign dt = d.title | replace: "{papers}", num %}<span class="door__title">{{ dt }}</span>
+        <span class="door__text">{% include fmt.html t=d.text %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
