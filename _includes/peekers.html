@@ -1,0 +1,24 @@
+{% comment %} Two flat paper dogs peek in from the edges. Their eyes follow the pointer (dog.js). {% endcomment %}
+<a class="peekers" href="{{ include.href | default: '/contact.html' | relative_url }}">
+  <span class="peekers__text">
+    <span class="peekers__kicker mono">{{ include.kicker | default: "The end of the story, for now" }}</span>
+    <span class="peekers__title">{{ include.title | default: "Come and say hello" }}</span>
+    {% if include.cta %}<span class="peekers__cta">{{ include.cta }} <span aria-hidden="true">→</span></span>{% endif %}
+  </span>
+  <svg class="peeker peeker--l" viewBox="0 0 220 260" aria-hidden="true">
+    <path class="peeker__body" d="M-40 260 L-40 120 C-10 120 20 112 40 96 L52 18 C54 8 64 8 68 18 L90 70 C108 62 128 62 146 70 L170 22 C174 12 184 14 184 24 L182 104 C196 124 202 150 196 176 C190 204 168 222 140 228 L120 260 Z"/>
+    <path class="peeker__muzzle" d="M96 168 C104 150 134 146 150 160 C164 172 160 196 140 202 C122 208 100 200 96 186 Z"/>
+    <ellipse class="peeker__nose" cx="138" cy="170" rx="13" ry="10"/>
+    <g class="peeker__eye" data-eye><circle r="17" cx="96" cy="118" class="peeker__white"/><circle r="8" cx="96" cy="118" class="peeker__pupil"/></g>
+    <g class="peeker__eye" data-eye><circle r="17" cx="156" cy="116" class="peeker__white"/><circle r="8" cx="156" cy="116" class="peeker__pupil"/></g>
+  </svg>
+  <svg class="peeker peeker--r" viewBox="0 0 220 260" aria-hidden="true">
+    <g transform="translate(220 0) scale(-1 1)">
+    <path class="peeker__body" d="M-40 260 L-40 150 C-10 140 14 128 30 110 L40 34 C42 24 52 22 56 32 L80 84 C98 76 118 76 136 84 L156 40 C160 30 170 32 170 42 L170 118 C186 138 192 164 186 188 C180 214 158 230 132 234 L118 260 Z"/>
+    <path class="peeker__muzzle" d="M86 182 C94 164 124 160 140 174 C154 186 150 210 130 216 C112 222 90 214 86 200 Z"/>
+    <ellipse class="peeker__nose" cx="128" cy="184" rx="13" ry="10"/>
+    <g class="peeker__eye" data-eye><circle r="16" cx="86" cy="132" class="peeker__white"/><circle r="7.5" cx="86" cy="132" class="peeker__pupil"/></g>
+    <g class="peeker__eye" data-eye><circle r="16" cx="144" cy="130" class="peeker__white"/><circle r="7.5" cx="144" cy="130" class="peeker__pupil"/></g>
+    </g>
+  </svg>
+</a>

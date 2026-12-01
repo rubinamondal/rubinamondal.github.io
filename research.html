@@ -1,0 +1,32 @@
+---
+layout: page
+title: Research
+slug: research
+permalink: /research.html
+heading: Free-ranging dogs, with a fish ecologist’s toolkit
+lede: My work follows free-ranging dogs in Indian streets, shelters and homes. My doctorate was on fish in Indian streams, and its quantitative toolkit now travels with me.
+description: "Research by Rubina Mondal on free-ranging dogs in Indian streets, shelters and homes, and on stream fish communities, with links to each paper."
+---
+{% assign lab = site.data.lab %}
+<!-- THE QUESTION AND THE PLAN: words live in _data/lab.yml (question, directions) -->
+<section class="plan-sec" aria-labelledby="plan-h">
+  <div class="wrap"><div class="plan">
+    <div class="plan__q">
+      <span class="label">The question</span>
+      <p>{{ lab.question }}</p>
+    </div>
+    <div class="plan__next">
+      <h2 class="label" id="plan-h">The next five years</h2>
+      <ol>{% for d in lab.directions %}<li>{{ d.title }}</li>{% endfor %}</ol>
+      <a class="link" href="{{ '/lab.html' | relative_url }}">The lab I'm building</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="themes-sec">
+  <div class="wrap themes">
+    {% for t in site.data.research %}{% include research-card.html theme=t %}{% endfor %}
+  </div>
+</section>
+
+{% include closing.html %}

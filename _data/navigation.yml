@@ -1,0 +1,23 @@
+# The menu. "header: true" also shows the link in the top bar on wide screens.
+- title: About
+  url: /about.html
+  header: true
+- title: Research
+  url: /research.html
+  header: true
+- title: Publications
+  url: /publications.html
+  header: true
+- title: The lab I'm building
+  short: The lab
+  url: /lab.html
+  header: true
+- title: Teaching
+  url: /teaching.html
+- title: Talks & service
+  url: /talks.html
+- title: CV
+  url: /cv.html
+  header: true
+- title: Contact
+  url: /contact.html

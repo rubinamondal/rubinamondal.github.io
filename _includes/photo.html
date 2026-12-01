@@ -1,0 +1,9 @@
+{% comment %}
+  A photograph with sizes for phones and big screens.
+  Usage: include photo.html name="p28-car-roof" alt="..." class="x" sizes="100vw" eager=true
+{% endcomment %}
+{% assign base = '/assets/images/photos/' | append: include.name %}
+<img class="{{ include.class }}" src="{{ base | append: '-1600.webp' | relative_url }}"
+     srcset="{{ base | append: '-800.webp' | relative_url }} 800w, {{ base | append: '-1600.webp' | relative_url }} 1600w"
+     sizes="{{ include.sizes | default: '(min-width: 1024px) 50vw, 100vw' }}" alt="{{ include.alt }}"
+     {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">

@@ -1,0 +1,27 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud" id="hud">
+  <div class="wrap hud__in">
+    <a class="mark" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name_first }} {{ site.data.profile.name_last }}, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-head"/></svg>
+      <span>{{ site.data.profile.name_first }} {{ site.data.profile.name_last }} <small>{{ site.data.profile.title }}</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {% for item in site.data.navigation %}{% if item.header %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.short | default: item.title }}</a>
+      {% endif %}{% endfor %}
+      <a class="nav__cta" href="{{ '/contact.html' | relative_url }}"{% if page.url == '/contact.html' %} aria-current="page"{% endif %}>Get in touch</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu <i aria-hidden="true"><b></b><b></b></i></button>
+  </div>
+  <div class="prog" aria-hidden="true">
+    <div class="prog__trail" id="progTrail"></div>
+  </div>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <nav aria-label="All pages">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+  <p>{{ site.data.profile.now }} · {{ site.data.profile.based }}, India</p>
+</div>
