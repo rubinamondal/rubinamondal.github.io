@@ -1,22 +1,17 @@
-# Who she is and how to reach her. Used on many pages.
 name_first: Rubina
-name_last: Mondal
+name_last: Mandal
 title: Ph.D.
 role: Behavioural ecologist and animal welfare scientist
 now: Postdoctoral Fellow, Dog Lab, IISER Kolkata
 phd: Ph.D. in Ecology, IISER Kolkata, 2021
 based: Kolkata, West Bengal
-coordinates: "22.96° N, 88.52° E"   # IISER Kolkata, shown as a small field note
+coordinates: 22.96° N, 88.52° E
 languages: Bengali, English, Hindi
-
-# The small badge on the home page. Set show to false to hide it.
 status:
   show: true
   text: Open to Work
   detail: currently a postdoc at the Dog Lab, IISER Kolkata
-
 email: rubinamondal55@gmail.com
-# Phone is hidden for now.
 links:
   - name: Google Scholar
     url: https://scholar.google.com/citations?user=OTzPwPUAAAAJ&hl=en
@@ -27,5 +22,4 @@ links:
   - name: LinkedIn
     url: https://www.linkedin.com/in/rubina-mondal-05b987b8/
     note: Professional profile
-
 photo_credit: Subhashis Halder
