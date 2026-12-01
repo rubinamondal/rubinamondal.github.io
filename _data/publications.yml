@@ -1,0 +1,82 @@
+# Newest first. To add a paper, copy one block (from "- year" down) and edit it.
+# theme: which research theme it belongs to (see research.yml)
+# thread: dogs or fish (sets the icon and the filter)
+# doi: just the DOI, without https://doi.org/ . Leave empty if there isn't one yet.
+# status: leave empty for published papers, or write e.g. "Under review"
+- year: 2023
+  theme: bond
+  thread: dogs
+  authors: "Mondal, R., Protopopova, A., & Bhadra, A."
+  title: The human-animal bond and at-home behaviours of adopted Indian free-ranging dogs
+  journal: Applied Animal Behaviour Science
+  details: "268, 106014"
+  doi: 10.1016/j.applanim.2023.106014   # please check
+  pdf: ""
+  data: ""
+  status: ""
+- year: 2022
+  theme: shelters
+  thread: dogs
+  authors: "Srinivasa, D., Mondal, R., Von Rentzell, K. A., & Protopopova, A."
+  title: "Interviews with Indian animal shelter staff: similarities and differences in challenges and resiliency factors compared to Western counterparts"
+  journal: Animals
+  details: "12(19), 2562"
+  doi: 10.3390/ani12192562
+  pdf: ""
+  data: ""
+  status: ""
+- year: 2021
+  theme: fish
+  thread: fish
+  authors: "Mondal, R., & Bhat, A."
+  title: Comparison of regression-based and machine learning techniques to explain alpha diversity of fish communities in streams of central and eastern India
+  journal: Ecological Indicators
+  details: "129, 107922"
+  doi: 10.1016/j.ecolind.2021.107922   # please check
+  pdf: ""
+  data: ""
+  status: ""
+- year: 2021
+  theme: fish
+  thread: fish
+  authors: "Kelly, J. R., Shelton, S. G., Daniel, D. K., Bhat, A., Mondal, R., et al., Martins, E. P., & Shelton, D. S."
+  title: "Wild zebrafish sentinels: biological monitoring of site differences using behavior and morphology"
+  journal: Toxics
+  details: "9(7), 165"
+  doi: 10.3390/toxics9070165
+  pdf: ""
+  data: ""
+  status: ""
+- year: 2021
+  theme: fish
+  thread: fish
+  authors: "Mondal, R., & Bhat, A."
+  title: Investigating the trophic ecology of freshwater fish communities from central and eastern Indian streams using stable isotope analysis
+  journal: Community Ecology
+  details: "1–13"
+  doi: ""
+  pdf: ""
+  data: ""
+  status: ""
+- year: 2020
+  theme: fish
+  thread: fish
+  authors: "Mondal, R., & Bhat, A."
+  title: Temporal and environmental drivers of fish-community structure in tropical streams from two contrasting regions in India
+  journal: PLOS ONE
+  details: "15(4), e0227354"
+  doi: 10.1371/journal.pone.0227354
+  pdf: ""
+  data: ""
+  status: ""
+- year: ""
+  theme: fish
+  thread: fish
+  authors: "Mondal, R., & Bhat, A."
+  title: Different mechanisms drive beta diversity in freshwater fishes across similar ecoregions in India
+  journal: Aquatic Sciences
+  details: ""
+  doi: ""
+  pdf: ""
+  data: ""
+  status: Under review

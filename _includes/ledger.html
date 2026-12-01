@@ -1,0 +1,6 @@
+{% comment %} A tidy list with a year on the right. Usage: include ledger.html items=site.data.grants {% endcomment %}
+<ul class="ledger">
+  {% for i in include.items %}
+  <li><span class="ledger__what">{{ i.what }}{% if i.who and i.who != "" %}<span class="ledger__who">{{ i.who }}</span>{% endif %}</span><span class="ledger__yr">{{ i.year }}</span></li>
+  {% endfor %}
+</ul>

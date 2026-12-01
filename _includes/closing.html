@@ -1,0 +1,11 @@
+{% comment %} The last section on Home and Research: who should write, and how. Edit the words here. {% endcomment %}
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap"><div class="closing__in">
+    <h2 id="closing-h">{{ include.title | default: "Hiring, collaborating, or looking for a speaker?" }}</h2>
+    <p>{{ include.text | default: "I'm open to new roles, research collaborations, enquiries from students, and invitations to give talks." }}</p>
+    <div class="btns">
+      <a class="btn btn--solid" href="mailto:{{ site.data.profile.email }}">Email me</a>
+      <a class="btn" href="{{ '/cv.html' | relative_url }}">Read my CV</a>
+    </div>
+  </div></div>
+</section>

@@ -1,0 +1,83 @@
+---
+layout: default
+title: About
+slug: about
+permalink: /about.html
+description: "Rubina Mondal's path from stream fish ecology to the welfare of India's free-ranging dogs, told in four paper collages, with her education and career."
+---
+{% assign me = site.data.profile %}
+{% assign ab = site.data.about %}
+<header class="about-head wrap">
+  <div class="about-head__text">
+    <span class="label">About</span>
+    <h1 class="intro__title">From streams to streets</h1>
+    <p class="intro__lede">{{ ab.intro }}</p>
+    <dl class="facts">
+      <div><dt>Now</dt><dd>{{ me.now }}</dd></div>
+      <div><dt>Based</dt><dd>{{ me.based }}</dd></div>
+      <div><dt>Speaks</dt><dd>{{ me.languages }}</dd></div>
+      <div><dt>Record</dt><dd><a class="link" href="#path">Education and career</a>, below</dd></div>
+      <div><dt>Links</dt><dd>{% include quick-links.html %}</dd></div>
+    </dl>
+  </div>
+  <figure class="portrait">
+    {% include photo.html name="rubina-portrait" alt="Rubina Mondal smiling, in a coral kurta, in front of a pale wall and green plants." sizes="(min-width: 1024px) 34vw, 90vw" eager=true %}
+  </figure>
+</header>
+
+<!-- FIELD PLATES: the story told in paper collage. Words and layers live in _data/plates.yml -->
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="story__head">
+      <span class="label">The story, in paper</span>
+      <h2 id="story-h">Four plates, from fish to dogs</h2>
+    </div>
+    <ol class="chapters">
+      {% for ch in site.data.plates %}
+      <li class="chapter chapter--{{ ch.thread }}" id="ch-{{ ch.id }}">
+        <div class="chapter__plate">{% include plate.html plate=ch %}</div>
+        <div class="chapter__text">
+          <span class="chapter__num" aria-hidden="true">{{ ch.number }}</span>
+          <h3>{{ ch.title }}</h3>
+          <span class="chapter__years mono">{{ ch.years }}</span>
+          <p>{{ ch.text }}</p>
+          {% if ch.link %}<a class="btn" href="{{ ch.link | relative_url }}">{{ ch.link_text }}</a>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    {% include section-head.html label="Path" title="Education and career" %}
+    {% include timeline.html %}
+  </div>
+</section>
+
+<section class="values-sec">
+  <div class="wrap">
+    {% include section-head.html label="How I work" title="Three things I hold to" %}
+    <div class="values">
+      {% for v in ab.values %}<div class="value"><h3>{{ v.title }}</h3><p>{{ v.text }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    {% include section-head.html label="Toolkit" title="Skills and languages" %}
+    <div class="toolkit">
+      {% for g in site.data.skills %}<div><h3 class="label">{{ g.group }}</h3><ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- THE ENDING: two paper dogs and a way to get in touch -->
+<section class="end-sec">
+  <div class="wrap">
+    {% include peekers.html kicker="Jobs, collaborations, students and talks" title="Come and say hello" cta="Write to me" %}
+  </div>
+</section>
