@@ -22,6 +22,7 @@ exclude:
   - DESIGN.md
   - EDITING.md
   - README.md
+  - SECURITY.md
   - Gemfile
   - Gemfile.lock
   - vendor
