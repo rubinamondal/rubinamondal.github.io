@@ -1,0 +1,751 @@
+# ------------------------------------------------------------------
+# Content editor settings for Pages CMS (https://app.pagescms.org).
+# This file tells the editor which files hold the site's words and
+# pictures, and which boxes to show for each. Saving in the editor
+# commits straight to the main branch, and the site rebuilds in about
+# a minute.
+# ------------------------------------------------------------------
+
+media:
+  input: assets/images
+  output: /assets/images
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    templates:
+      update: "Edit {path} in the content editor"
+      create: "Add {path} in the content editor"
+      delete: "Remove {path} in the content editor"
+
+# ------------------------------------------------------------------
+# Reusable boxes
+# ------------------------------------------------------------------
+components:
+  hidden:
+    type: boolean
+    label: Hide this section
+    description: Turn on to take the section off the page without deleting it.
+    default: false
+  anchor:
+    type: string
+    label: Anchor (optional)
+    description: A short name for linking straight to this section, such as "story". Links then look like /about.html#story.
+    pattern:
+      regex: '^[a-z0-9-]*$'
+      message: Use lower-case letters, numbers and hyphens only.
+  thread:
+    type: select
+    label: Icon
+    description: A small dog or fish drawn before the label.
+    options:
+      values:
+        - { value: none, label: None }
+        - { value: dogs, label: Dog }
+        - { value: fish, label: Fish }
+  url:
+    type: string
+    label: Link
+    description: A page on this site such as /about.html, a section such as /about.html#story, a full web address, or mailto:{email} for your email.
+  buttons:
+    type: object
+    label: Buttons
+    list:
+      collapsible: { collapsed: true, summary: "{fields.text}" }
+    fields:
+      - { name: text, type: string, label: Button text, required: true }
+      - { name: url, component: url, required: true }
+      - name: style
+        type: select
+        label: Style
+        default: outline
+        options:
+          values:
+            - { value: solid, label: Filled (main action) }
+            - { value: outline, label: Outline }
+  photo:
+    type: image
+    label: Photograph
+    description: For sharp photos on every screen, upload a pair named name-1600.webp and name-800.webp to assets/images/photos and pick the -1600 one. Any JPG or PNG also works.
+    options:
+      path: assets/images/photos
+  alt:
+    type: text
+    label: Description of the picture
+    description: For people using screen readers. Describe what the picture shows, in one or two sentences.
+  text_hint:
+    type: text
+    description: "Shortcuts: {now}, {based}, {languages}, {email}, {credit} and {papers} fill in from Profile and Publications. [words](/page.html) makes a link, *word* underlines in marigold and **word** in river blue."
+
+  # The page sections. Each page is a list of these, in order.
+  sections:
+    type: block
+    label: Sections
+    description: The parts of the page, top to bottom. Drag to reorder, add new ones with the + button, or hide one for a while.
+    list:
+      collapsible: { collapsed: true, summary: "{index}. {fields.heading}{fields.label}" }
+    blockKey: type
+    blocks:
+      - name: intro
+        label: Page heading
+        fields:
+          - { name: label, type: string, label: Small label above }
+          - { name: heading, type: string, label: Heading, required: true }
+          - { name: lede, component: text_hint, label: Paragraph }
+          - { name: thread, component: thread }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: hero
+        label: Home opening (name and introduction)
+        fields:
+          - name: lede
+            component: text_hint
+            label: Introduction
+            required: true
+          - name: show_status
+            type: boolean
+            label: Show the "Open to Work" badge
+            description: The badge's words are in Profile.
+            default: true
+          - { name: status_url, component: url, label: Badge link }
+          - name: facts
+            type: object
+            label: Short facts
+            list: { collapsible: { collapsed: false, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, label: Label }
+              - { name: value, component: text_hint, label: Value }
+          - name: show_links
+            type: boolean
+            label: Show the CV, profile and email links
+            default: true
+          - { name: buttons, component: buttons }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: doors
+        label: Cards that lead into the site
+        fields:
+          - name: heading
+            type: string
+            label: Heading for screen readers
+            description: Not shown on the page.
+          - name: cards
+            type: object
+            label: Cards
+            list: { max: 6, collapsible: { collapsed: true, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, label: Small label }
+              - name: icons
+                type: select
+                label: Icons before the label
+                default: none
+                options:
+                  values:
+                    - { value: none, label: None }
+                    - { value: dogs, label: Dog }
+                    - { value: fish, label: Fish }
+                    - { value: both, label: Dog and fish }
+              - name: colour
+                type: select
+                label: Card style
+                default: plain
+                options:
+                  values:
+                    - { value: plain, label: Plain }
+                    - { value: dogs, label: Marigold (dogs) }
+                    - { value: lab, label: Dark (the lab) }
+              - name: title
+                type: string
+                label: Title
+                description: "{papers} shows the number of papers."
+              - { name: text, type: text, label: Text }
+              - { name: url, component: url }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: photo-feature
+        label: Large photograph with a quote
+        fields:
+          - { name: image, component: photo, required: true }
+          - { name: alt, component: alt }
+          - { name: caption, type: string, label: Caption }
+          - name: cutout
+            type: image
+            label: Cut-out dog resting on the line (optional)
+            options: { path: assets/images/cutouts }
+          - { name: quote, component: text_hint, label: Quote }
+          - name: credit
+            type: string
+            label: Credit line
+            description: "{credit} fills in the photographer's name from Profile."
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: story-teaser
+        label: Paper plate with a short text and news
+        fields:
+          - name: plate
+            type: string
+            label: Plate
+            description: The id of a plate in "Story plates", such as streams, switch, streets or home.
+          - { name: plate_label, type: string, label: Description of the plate link, description: For screen readers. }
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: text, component: text_hint, label: Text }
+          - { name: button_text, type: string, label: Button text }
+          - { name: button_url, component: url, label: Button link }
+          - { name: news_label, type: string, label: News heading }
+          - name: news_count
+            type: number
+            label: How many news items to show
+            description: 0 hides the news. The items are in "News".
+            default: 3
+            options: { min: 0, max: 10 }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: closing
+        label: Get in touch box
+        fields:
+          - { name: heading, type: string, label: Heading, required: true }
+          - { name: text, component: text_hint, label: Text }
+          - { name: buttons, component: buttons }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: about-head
+        label: About opening (with portrait)
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading, required: true }
+          - { name: lede, component: text_hint, label: Paragraph }
+          - name: facts
+            type: object
+            label: Short facts
+            list: { collapsible: { collapsed: false, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, label: Label }
+              - name: value
+                component: text_hint
+                label: Value
+                description: "Write {links} to show the CV, profile and email links. Other shortcuts: {now}, {based}, {languages}, and [words](#path) for a link."
+          - { name: image, component: photo, label: Portrait }
+          - { name: alt, component: alt }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: plates
+        label: The story in paper plates
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: anchor, component: anchor, default: story }
+          - { name: hidden, component: hidden }
+
+      - name: timeline
+        label: Education and career
+        fields:
+          - { name: buttons, component: buttons, label: Buttons above the heading }
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: thread, component: thread }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: values
+        label: Principles side by side
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: thread, component: thread }
+          - name: items
+            type: object
+            label: Principles
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, type: string, label: Title }
+              - { name: text, component: text_hint, label: Text }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: skills
+        label: Skills and languages
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: thread, component: thread }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: peekers
+        label: Peeking dogs with a link
+        fields:
+          - { name: kicker, type: string, label: Small line above }
+          - { name: heading, type: string, label: Big line }
+          - { name: button_text, type: string, label: Link text }
+          - { name: url, component: url }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: plan
+        label: The big question and the next five years
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: question, component: text_hint, label: The question }
+          - { name: heading, type: string, label: Heading of the list, description: The list itself is in "Lab directions". }
+          - { name: link_text, type: string, label: Link text }
+          - { name: link_url, component: url }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: themes
+        label: Research themes
+        fields:
+          - name: note
+            type: string
+            label: Note
+            readonly: true
+            default: The themes are edited in "Research themes", and their papers in "Publications".
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: lab-intro
+        label: Large paragraph beside a photograph
+        fields:
+          - { name: text, component: text_hint, label: Paragraph }
+          - { name: image, component: photo }
+          - { name: alt, component: alt }
+          - { name: caption, type: string, label: Caption }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: directions
+        label: Lab directions as cards
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading, description: The cards are in "Lab directions". }
+          - { name: thread, component: thread }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: columns
+        label: Columns of large text
+        fields:
+          - name: columns
+            type: object
+            label: Columns
+            list: { min: 1, max: 3, collapsible: { collapsed: false, summary: "{fields.label}" } }
+            fields:
+              - { name: label, type: string, label: Small label }
+              - { name: text, component: text_hint, label: Text }
+              - { name: buttons, component: buttons }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: publications
+        label: Publications with filters
+        fields:
+          - { name: all_label, type: string, label: '"All" filter' }
+          - { name: dogs_label, type: string, label: Dogs filter }
+          - { name: fish_label, type: string, label: Fish filter }
+          - { name: link_text, type: string, label: Link text, description: Shown at the top right, for example a link to Google Scholar. }
+          - { name: link_url, component: url }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: lists
+        label: Lists (talks, grants, teaching, reviewing...)
+        fields:
+          - name: layout
+            type: select
+            label: Layout
+            default: two
+            options:
+              values:
+                - { value: narrow, label: One column }
+                - { value: two, label: Two columns }
+          - name: columns
+            type: object
+            label: Columns
+            list: { min: 1, max: 2, collapsible: { collapsed: false, summary: "Column {index}" } }
+            fields:
+              - name: groups
+                type: object
+                label: Lists in this column
+                list: { collapsible: { collapsed: false, summary: "{fields.heading}" } }
+                fields:
+                  - { name: heading, type: string, label: Heading }
+                  - name: source
+                    type: select
+                    label: Which list
+                    required: true
+                    options:
+                      values:
+                        - { value: talks, label: Talks }
+                        - { value: service, label: Outreach and service }
+                        - { value: teaching, label: Teaching and mentoring }
+                        - { value: grants, label: Grants, fellowships and awards }
+                        - { value: reviewing, label: Journals I review for }
+                        - { value: skills, label: Skills }
+                        - { value: custom, label: Typed here (below) }
+                  - name: items
+                    type: object
+                    label: Items (only for "Typed here")
+                    list: { collapsible: { collapsed: true, summary: "{fields.what}" } }
+                    fields:
+                      - { name: what, type: string, label: What }
+                      - { name: who, type: string, label: Where or with whom }
+                      - { name: year, type: string, label: Year }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: cv-papers
+        label: Papers as a CV list
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: contact
+        label: Contact details with a photograph
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading, required: true }
+          - { name: note, component: text_hint, label: Note }
+          - { name: copy_text, type: string, label: Copy button text }
+          - { name: show_links, type: boolean, label: Show the profile links, default: true }
+          - { name: image, component: photo }
+          - { name: alt, component: alt }
+          - { name: caption, type: string, label: Caption }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: lost
+        label: Page not found message
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: lede, component: text_hint, label: Paragraph }
+          - { name: kicker, type: string, label: Small line by the dogs }
+          - { name: link_text, type: string, label: Big line by the dogs }
+          - { name: url, component: url }
+          - { name: hidden, component: hidden }
+
+      - name: text
+        label: Text (free section)
+        fields:
+          - { name: label, type: string, label: Small label }
+          - { name: heading, type: string, label: Heading }
+          - { name: thread, component: thread }
+          - name: body
+            type: text
+            label: Text
+            description: "Leave an empty line between paragraphs. **bold**, *italic*, [link](/page.html) and lists starting with - all work. Shortcuts such as {email} fill in too."
+          - { name: buttons, component: buttons }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+      - name: image
+        label: Photograph (free section)
+        fields:
+          - { name: image, component: photo, required: true }
+          - { name: alt, component: alt }
+          - { name: caption, type: string, label: Caption }
+          - name: size
+            type: select
+            label: Width
+            default: wide
+            options:
+              values:
+                - { value: wide, label: Full width }
+                - { value: narrow, label: Narrower }
+          - { name: anchor, component: anchor }
+          - { name: hidden, component: hidden }
+
+
+# ------------------------------------------------------------------
+# What the editor shows in its sidebar
+# ------------------------------------------------------------------
+content:
+  - name: pages
+    label: Pages
+    icon: File01
+    type: collection
+    path: pages
+    filename: "{primary}.md"
+    view:
+      fields: [title, permalink]
+      primary: title
+      sort: [title]
+    create: { label: Add a page }
+    fields:
+      - { name: title, type: string, label: Page title, description: Shown in the browser tab and in search results., required: true }
+      - name: permalink
+        type: string
+        label: Address
+        description: Where the page lives, such as /about.html. Changing it breaks old links. A new page also needs a line in "Menu" to be found.
+        required: true
+        pattern:
+          regex: '^/[a-z0-9./_-]*$'
+          message: Start with / and use lower-case letters, numbers, hyphens and dots.
+      - { name: description, type: text, label: Summary for search engines, description: One or two sentences shown by Google and when the link is shared. }
+      - { name: sections, component: sections }
+      - { name: layout, type: string, hidden: true, default: builder }
+      - { name: slug, type: string, hidden: true }
+      - name: published
+        type: boolean
+        label: Published
+        description: Turn off to keep the page as a draft that isn't on the site.
+        default: true
+
+  - name: everywhere
+    label: On every page
+    type: group
+    items:
+      - name: profile
+        label: Profile
+        icon: User
+        type: file
+        path: _data/profile.yml
+        fields:
+          - { name: name_first, type: string, label: First name }
+          - { name: name_last, type: string, label: Last name }
+          - { name: title, type: string, label: Title after the name, description: Such as Ph.D. }
+          - { name: role, type: string, label: Role, description: Shown in the footer. }
+          - { name: now, type: string, label: Current position, description: "Used wherever a page says {now}." }
+          - { name: phd, type: string, label: Doctorate }
+          - { name: based, type: string, label: Based in }
+          - { name: coordinates, type: string, label: Coordinates, description: The small field note on the home page. }
+          - { name: languages, type: string, label: Languages }
+          - name: status
+            type: object
+            label: The "Open to Work" badge on the home page
+            fields:
+              - { name: show, type: boolean, label: Show the badge }
+              - { name: text, type: string, label: Badge text }
+              - { name: detail, type: string, label: Detail after the badge }
+          - { name: email, type: string, label: Email }
+          - name: links
+            type: object
+            label: Profile links
+            list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
+            fields:
+              - { name: name, type: string, label: Name, required: true }
+              - { name: url, type: string, label: Web address, required: true }
+              - { name: note, type: string, label: Note, description: Shown under the name on the Contact page. }
+          - { name: photo_credit, type: string, label: Photographer, description: "Used wherever a credit says {credit}." }
+
+      - name: navigation
+        label: Menu
+        icon: Menu01
+        type: file
+        path: _data/navigation.yml
+        list: true
+        fields:
+          - { name: title, type: string, label: Menu text, required: true }
+          - { name: short, type: string, label: Shorter text for the top bar (optional) }
+          - { name: url, type: string, label: Page address, description: Such as /about.html, required: true }
+          - { name: header, type: boolean, label: Also show in the top bar on wide screens }
+
+      - name: site
+        label: Top bar and footer
+        icon: LayoutTop
+        type: file
+        path: _data/site.yml
+        fields:
+          - name: header_button
+            type: object
+            label: Button at the right of the top bar
+            fields:
+              - { name: text, type: string, label: Text, description: Leave empty to hide the button. }
+              - { name: url, component: url }
+          - { name: home_link, type: string, label: '"Home" in the phone menu' }
+          - name: footer_note
+            component: text_hint
+            label: Footer note
+          - { name: tagline, type: string, label: Footer line at the very bottom }
+
+      - name: config
+        label: Site name and description
+        icon: Settings01
+        type: file
+        path: _config.yml
+        fields:
+          - { name: title, type: string, label: Site name, description: Shown in browser tabs after each page title. }
+          - { name: description, type: text, label: Description, description: Used by search engines when a page has no summary of its own. }
+
+  - name: records
+    label: Lists and records
+    type: group
+    items:
+      - name: publications
+        label: Publications
+        icon: Book02
+        type: file
+        path: _data/publications.yml
+        list: true
+        fields:
+          - { name: title, type: string, label: Title, required: true }
+          - { name: authors, type: string, label: Authors, description: "APA style, such as Mondal, R., Bhadra, A., & Lee, S. Your name is set in bold automatically." }
+          - { name: journal, type: string, label: Journal }
+          - { name: year, type: string, label: Year, description: Leave empty while in review. }
+          - { name: details, type: string, label: Volume, issue and pages, description: "Such as 268, 106014" }
+          - { name: status, type: string, label: Status, description: "Empty for published papers, or for example: Under review" }
+          - { name: doi, type: string, label: DOI, description: "Just the DOI, such as 10.1016/j.applanim.2023.106014" }
+          - { name: pdf, type: string, label: Full text link (optional) }
+          - { name: data, type: string, label: Data and code link (optional) }
+          - name: thread
+            type: select
+            label: Thread
+            description: Sets the icon and the filter.
+            required: true
+            options:
+              values:
+                - { value: dogs, label: Dogs and welfare }
+                - { value: fish, label: Fish ecology }
+          - { name: theme, type: string, label: Research theme, description: The id of a theme in "Research themes" (bond, shelters, feeders, fish...). The paper is then listed under it. }
+
+      - name: research
+        label: Research themes
+        icon: Microscope
+        type: file
+        path: _data/research.yml
+        list: true
+        fields:
+          - { name: id, type: string, label: Id, description: A short code. Papers with this theme are listed under it., required: true, pattern: { regex: '^[a-z0-9-]+$', message: Lower-case letters, numbers and hyphens. } }
+          - name: thread
+            type: select
+            label: Thread
+            options:
+              values:
+                - { value: dogs, label: Dogs (now, streets) }
+                - { value: fish, label: Fish (Ph.D., streams) }
+          - { name: title, type: string, label: Title }
+          - { name: text, type: text, label: Text }
+          - { name: chips, type: string, list: true, label: Keywords }
+          - { name: photo, component: photo }
+          - { name: alt, component: alt }
+          - { name: label, type: string, label: Caption }
+
+      - name: timeline
+        label: Education and career
+        icon: Calendar03
+        type: file
+        path: _data/timeline.yml
+        list: true
+        fields:
+          - { name: when, type: string, label: When, description: Such as 2021 – now }
+          - name: thread
+            type: select
+            label: Thread
+            options: { values: [dogs, fish] }
+          - { name: title, type: string, label: Position or degree }
+          - { name: where, type: string, label: Where }
+          - { name: thesis, type: text, label: Thesis title (optional) }
+          - { name: note, type: text, label: Note (optional) }
+
+      - name: plates
+        label: Story plates (paper collages)
+        icon: Image02
+        type: file
+        path: _data/plates.yml
+        list: true
+        fields:
+          - { name: id, type: string, label: Id, required: true }
+          - { name: number, type: string, label: Number, description: Roman numeral shown beside the title. }
+          - { name: title, type: string, label: Title }
+          - { name: years, type: string, label: Years }
+          - name: thread
+            type: select
+            label: Thread
+            options:
+              values:
+                - { value: fish, label: Fish }
+                - { value: both, label: Both }
+                - { value: dogs, label: Dogs }
+          - { name: text, type: text, label: Text }
+          - { name: link, type: string, label: Button link (optional) }
+          - { name: link_text, type: string, label: Button text (optional) }
+          - { name: alt, component: alt, label: Description of the collage }
+          - name: layers
+            type: object
+            label: Layers (back to front)
+            description: Positions are % of the plate. x and y from the top left, w the width, r the rotation in degrees, z the depth (0 back, 3 front). Change in small steps.
+            list: { collapsible: { collapsed: true, summary: "{fields.type} {fields.src}{fields.text}" } }
+            fields:
+              - name: type
+                type: select
+                label: Type
+                options:
+                  values:
+                    - { value: paper, label: Paper }
+                    - { value: photo, label: Photo }
+                    - { value: frame, label: Photo with a white border }
+                    - { value: art, label: Drawing (svg) }
+                    - { value: marks, label: White marks (svg) }
+                    - { value: cloud, label: Photo cut to a cloud }
+                    - { value: tape, label: Tape }
+                    - { value: label, label: Typed label }
+              - { name: src, type: image, label: Picture, options: { path: assets/images/plates, extensions: [webp, svg, png, jpg] } }
+              - { name: text, type: string, label: Words (labels only) }
+              - { name: x, type: number, label: x }
+              - { name: y, type: number, label: y }
+              - { name: w, type: number, label: Width }
+              - { name: h, type: number, label: Height (optional) }
+              - { name: r, type: number, label: Rotation }
+              - { name: z, type: number, label: Depth }
+              - { name: opacity, type: number, label: Opacity (0 to 1, optional) }
+              - name: blend
+                type: select
+                label: Blend (optional)
+                options: { values: [multiply, screen] }
+              - name: fit
+                type: select
+                label: Fit (optional)
+                options: { values: [cover] }
+
+      - name: news
+        label: News
+        icon: Notification01
+        type: file
+        path: _data/news.yml
+        list: true
+        fields:
+          - { name: date, type: string, label: Date }
+          - { name: text, type: string, label: Text }
+
+      - name: lab
+        label: Lab directions
+        icon: Target02
+        type: file
+        path: _data/lab.yml
+        fields:
+          - name: directions
+            type: object
+            label: Directions for the next five years
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, type: string, label: Title }
+              - { name: text, type: text, label: Text }
+
+      - { name: talks, label: Talks, icon: Mic01, type: file, path: _data/talks.yml, list: true, fields: [ { name: what, type: string, label: Event, required: true }, { name: who, type: string, label: Place }, { name: year, type: string, label: Year } ] }
+      - { name: service, label: Outreach and service, icon: UserGroup, type: file, path: _data/service.yml, list: true, fields: [ { name: what, type: string, label: What, required: true }, { name: who, type: string, label: Where or with whom }, { name: year, type: string, label: Year } ] }
+      - { name: teaching, label: Teaching and mentoring, icon: Teaching, type: file, path: _data/teaching.yml, list: true, fields: [ { name: what, type: string, label: What, required: true }, { name: who, type: string, label: Where or with whom }, { name: year, type: string, label: Year } ] }
+      - { name: grants, label: Grants, fellowships and awards, icon: Award01, type: file, path: _data/grants.yml, list: true, fields: [ { name: what, type: string, label: What, required: true }, { name: who, type: string, label: From whom }, { name: year, type: string, label: Year } ] }
+      - { name: reviewing, label: Journals I review for, icon: Note01, type: file, path: _data/reviewing.yml, list: true, fields: [ { name: name, type: string, label: Journal, required: true } ] }
+      - name: skills
+        label: Skills
+        icon: Wrench01
+        type: file
+        path: _data/skills.yml
+        list: true
+        fields:
+          - { name: group, type: string, label: Group, required: true }
+          - { name: items, type: string, list: true, label: Skills }

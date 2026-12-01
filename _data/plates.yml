@@ -24,14 +24,14 @@
     pale blue tissue paper marked with a net pattern. Two drawn fish, far too large for the pond,
     swim across it.
   layers:
-    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
-    - {type: paper, src: strip-kraft.webp, x: 52, y: 3, w: 46, r: 7, z: 1}
-    - {type: frame, src: p17-pond-bw.webp, x: 9, y: 9, w: 70, r: -3, z: 1}
-    - {type: paper, src: strip-tissue.webp, x: -3, y: 55, w: 106, r: -2, z: 2, blend: multiply}
-    - {type: marks, src: marks-mesh.svg, x: 3, y: 61, w: 94, z: 2, opacity: 0.5}
-    - {type: marks, src: marks-dashes.svg, x: 10, y: 70, w: 70, z: 2, opacity: 0.8}
-    - {type: art, src: fish-big-ochre.svg, x: 40, y: 44, w: 64, r: -7, z: 3}
-    - {type: art, src: fish-big-tissue.svg, x: -6, y: 70, w: 38, r: 5, z: 3}
+    - {type: paper, src: /assets/images/papers/card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: paper, src: /assets/images/papers/strip-kraft.webp, x: 52, y: 3, w: 46, r: 7, z: 1}
+    - {type: frame, src: /assets/images/plates/p17-pond-bw.webp, x: 9, y: 9, w: 70, r: -3, z: 1}
+    - {type: paper, src: /assets/images/papers/strip-tissue.webp, x: -3, y: 55, w: 106, r: -2, z: 2, blend: multiply}
+    - {type: marks, src: /assets/images/plates/marks-mesh.svg, x: 3, y: 61, w: 94, z: 2, opacity: 0.5}
+    - {type: marks, src: /assets/images/plates/marks-dashes.svg, x: 10, y: 70, w: 70, z: 2, opacity: 0.8}
+    - {type: art, src: /assets/images/plates/fish-big-ochre.svg, x: 40, y: 44, w: 64, r: -7, z: 3}
+    - {type: art, src: /assets/images/plates/fish-big-tissue.svg, x: -6, y: 70, w: 38, r: 5, z: 3}
     - {type: label, text: "Streams of central and eastern India", x: 8, y: 92, z: 3}
 - id: switch
   number: II
@@ -46,10 +46,10 @@
     Paper collage. A crowded school of drawn fish in rose, blue, ochre and charcoal all swim to the
     left. In the middle, a black-and-white photograph of a dog's face looks straight out.
   layers:
-    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
-    - {type: art, src: school-back.svg, x: 4, y: 3.5, w: 92, h: 93, z: 1, fit: cover}
-    - {type: photo, src: p05-face-bw.webp, x: 27, y: 33, w: 46, z: 2}
-    - {type: art, src: school-front.svg, x: 4, y: 3.5, w: 92, h: 93, z: 3, fit: cover}
+    - {type: paper, src: /assets/images/papers/card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: art, src: /assets/images/plates/school-back.svg, x: 4, y: 3.5, w: 92, h: 93, z: 1, fit: cover}
+    - {type: photo, src: /assets/images/plates/p05-face-bw.webp, x: 27, y: 33, w: 46, z: 2}
+    - {type: art, src: /assets/images/plates/school-front.svg, x: 4, y: 3.5, w: 92, h: 93, z: 3, fit: cover}
     - {type: label, text: "Odd one out", x: 8, y: 92, z: 3}
 - id: streets
   number: III
@@ -66,13 +66,13 @@
     us out of torn paper layers in sage, rose and charcoal, under an ochre paper sun. White tally
     marks run along the charcoal street. The dog's head and tail rise above the edge of the sheet.
   layers:
-    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
-    - {type: paper, src: sun-ochre.webp, x: 46, y: 6, w: 46, z: 1, blend: multiply}
-    - {type: paper, src: strip-sage.webp, x: -3, y: 42, w: 106, r: 2, z: 1}
-    - {type: paper, src: strip-rose.webp, x: -3, y: 54, w: 106, r: -1.5, z: 1}
-    - {type: paper, src: strip-charcoal.webp, x: -3, y: 64, w: 106, r: 1, z: 2}
-    - {type: marks, src: marks-tally.svg, x: 14, y: 78, w: 72, z: 2}
-    - {type: photo, src: p40-walking-bw.webp, x: 34, y: -9, w: 30, z: 3}
+    - {type: paper, src: /assets/images/papers/card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: paper, src: /assets/images/papers/sun-ochre.webp, x: 46, y: 6, w: 46, z: 1, blend: multiply}
+    - {type: paper, src: /assets/images/papers/strip-sage.webp, x: -3, y: 42, w: 106, r: 2, z: 1}
+    - {type: paper, src: /assets/images/papers/strip-rose.webp, x: -3, y: 54, w: 106, r: -1.5, z: 1}
+    - {type: paper, src: /assets/images/papers/strip-charcoal.webp, x: -3, y: 64, w: 106, r: 1, z: 2}
+    - {type: marks, src: /assets/images/plates/marks-tally.svg, x: 14, y: 78, w: 72, z: 2}
+    - {type: photo, src: /assets/images/plates/p40-walking-bw.webp, x: 34, y: -9, w: 30, z: 3}
     - {type: label, text: "IISER Kolkata campus", x: 8, y: 92, z: 3}
 - id: next
   number: IV
@@ -88,9 +88,9 @@
     Paper collage. A black-and-white cut-out portrait of Rubina, smiling. Above her, held on with
     two strips of tape, a cloud-shaped colour photograph of a Kolkata street where a dog rests on a car roof.
   layers:
-    - {type: paper, src: card-cream.webp, x: 0, y: 0, w: 100, z: 0}
-    - {type: cloud, src: p28-street-colour.webp, x: 5, y: 4, w: 90, h: 44, z: 1}
-    - {type: photo, src: rubina-bw.webp, x: 21, y: 37.5, w: 58, z: 2}
-    - {type: tape, src: tape.webp, x: 24, y: 41, w: 34, r: -9, z: 3}
-    - {type: tape, src: tape.webp, x: 52, y: 42, w: 30, r: 7, z: 3}
+    - {type: paper, src: /assets/images/papers/card-cream.webp, x: 0, y: 0, w: 100, z: 0}
+    - {type: cloud, src: /assets/images/plates/p28-street-colour.webp, x: 5, y: 4, w: 90, h: 44, z: 1}
+    - {type: photo, src: /assets/images/plates/rubina-bw.webp, x: 21, y: 37.5, w: 58, z: 2}
+    - {type: tape, src: /assets/images/papers/tape.webp, x: 24, y: 41, w: 34, r: -9, z: 3}
+    - {type: tape, src: /assets/images/papers/tape.webp, x: 52, y: 42, w: 30, r: 7, z: 3}
     - {type: label, text: "A head full of streets", x: 8, y: 92, z: 3}

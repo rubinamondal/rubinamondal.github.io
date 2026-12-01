@@ -1,9 +1,0 @@
----
-layout: default
----
-<header class="intro wrap">
-  <span class="label">{% if page.thread %}{% include thread-glyph.html thread=page.thread %}{% endif %}{{ page.kicker | default: page.title }}</span>
-  <h1 class="intro__title">{{ page.heading | default: page.title }}</h1>
-  {% if page.lede %}<p class="intro__lede">{{ page.lede }}</p>{% endif %}
-</header>
-{{ content }}

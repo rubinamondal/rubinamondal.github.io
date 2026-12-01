@@ -1,0 +1,13 @@
+{%- comment -%} All papers as a numbered CV list. The papers are in "Publications". {%- endcomment -%}
+{%- assign s = include.s -%}
+<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+  <div class="wrap">
+    {% include section-head.html label=s.label title=s.heading %}
+    <ol class="cv-pubs">
+      {% for p in site.data.publications %}{% capture me_b %}<b>Mondal, R.</b>{% endcapture %}
+      <li><span class="cv-pubs__yr mono">{% if p.year != "" %}{{ p.year }}{% else %}<span aria-hidden="true">—</span>{% endif %}</span>
+        <span>{{ p.authors | replace: "Mondal, R.", me_b }} {{ p.title }}. <i>{{ p.journal }}</i>{% if p.details != "" %}, {{ p.details }}{% endif %}{% if p.status != "" %} ({{ p.status | downcase }}){% endif %}.{% if p.doi != "" %} <a class="link" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

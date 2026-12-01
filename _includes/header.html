@@ -9,7 +9,7 @@
       {% for item in site.data.navigation %}{% if item.header %}
       <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.short | default: item.title }}</a>
       {% endif %}{% endfor %}
-      <a class="nav__cta" href="{{ '/contact.html' | relative_url }}"{% if page.url == '/contact.html' %} aria-current="page"{% endif %}>Get in touch</a>
+      {% assign cta = site.data.site.header_button %}{% if cta.text and cta.text != "" %}<a class="nav__cta" href="{% include href.html u=cta.url %}"{% if page.url == cta.url %} aria-current="page"{% endif %}>{{ cta.text }}</a>{% endif %}
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu <i aria-hidden="true"><b></b><b></b></i></button>
   </div>
@@ -19,7 +19,7 @@
 </header>
 <div class="sheet" id="sheet" aria-hidden="true">
   <nav aria-label="All pages">
-    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/' | relative_url }}">{{ site.data.site.home_link | default: "Home" }}</a>
     {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
     {% endfor %}
   </nav>
