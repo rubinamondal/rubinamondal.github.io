@@ -11,7 +11,7 @@ lang: en-GB
 
 # Leave these empty unless the site lives in a sub-folder of a domain.
 url: "https://rubinamondal.github.io"
-baseurl: "https://rubinamondal.github.io"
+baseurl: ""
 
 markdown: kramdown
 kramdown:
