@@ -5,3 +5,5 @@ _site/
 Gemfile.lock
 vendor/
 .DS_Store
+_preview_site/
+preview/Gemfile.lock

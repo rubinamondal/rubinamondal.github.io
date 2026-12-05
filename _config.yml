@@ -25,3 +25,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - preview
+  - _preview_site
+  - "Preview website (Windows).bat"
+  - "Preview website (Mac).command"
