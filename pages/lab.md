@@ -23,7 +23,9 @@ sections:
     alt: >-
       On a shaded campus path, Gablu stretches up to sniff a bush and 'trances'.
       Photograph by S. Halder
-    caption: "IISER Kolkata campus: curiosity, nose first"
+    caption: >-
+      Curiosity, nose first: Gablu stretches up to sniff a bush and 'trances'.
+      Photograph by S. Halder
     hidden: false
     type: lab-intro
   - label: Directions
