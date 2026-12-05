@@ -4,9 +4,9 @@
   A short name such as "p28-car-roof" also works. Files ending in -1600.webp use their -800.webp twin on phones.
 {% endcomment %}
 {% assign first = include.name | slice: 0 %}
-{% if first == "/" %}{% assign src = include.name %}{% else %}{% assign src = '/assets/images/photos/' | append: include.name | append: '-1600.webp' %}{% endif %}
+{% if first == "/" %}{% assign src = include.name | remove: " " | remove: "," %}{% else %}{% assign src = '/assets/images/photos/' | append: include.name | append: '-1600.webp' %}{% endif %}
 {% assign tail = src | slice: -10, 10 %}
-<img class="{{ include.class }}" src="{{ src | relative_url }}"
-     {% if tail == '-1600.webp' %}srcset="{{ src | replace: '-1600.webp', '-800.webp' | relative_url }} 800w, {{ src | relative_url }} 1600w"
-     sizes="{{ include.sizes | default: '(min-width: 1024px) 50vw, 100vw' }}" {% endif %}alt="{{ include.alt }}"
+<img class="{{ include.class | escape }}" src="{{ src | relative_url | escape }}"
+     {% if tail == '-1600.webp' %}srcset="{{ src | replace: '-1600.webp', '-800.webp' | relative_url | escape }} 800w, {{ src | relative_url | escape }} 1600w"
+     sizes="{{ include.sizes | default: '(min-width: 1024px) 50vw, 100vw' | escape }}" {% endif %}alt="{{ include.alt | escape }}"
      {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">

@@ -1,19 +1,19 @@
 {% assign t = include.theme %}
-<article class="theme theme--{{ t.thread }}" id="{{ t.id }}">
+<article class="theme theme--{{ t.thread | escape }}" id="{{ t.id | escape }}">
   <figure class="theme__photo">
     {% include photo.html name=t.photo alt=t.alt sizes="(min-width: 1024px) 45vw, 100vw" %}
-    <figcaption class="theme__label mono"><span aria-hidden="true"></span>{{ t.label }}</figcaption>
+    <figcaption class="theme__label mono"><span aria-hidden="true"></span>{{ t.label | escape }}</figcaption>
   </figure>
   <div class="theme__body">
     <span class="label">{% include thread-glyph.html thread=t.thread %}{% if t.thread == "fish" %}Ph.D., streams{% else %}Now, streets{% endif %}</span>
-    <h2>{{ t.title }}</h2>
-    <p>{{ t.text }}</p>
-    <div class="chips">{% for c in t.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+    <h2>{{ t.title | escape }}</h2>
+    <p>{{ t.text | escape }}</p>
+    <div class="chips">{% for c in t.chips %}<span class="chip">{{ c | escape }}</span>{% endfor %}</div>
     {% assign related = site.data.publications | where: "theme", t.id %}
     <div class="theme__papers">
-      <span class="label">Papers{% if related.size > 0 %} · {{ related.size }}{% endif %}</span>
+      <span class="label">Papers{% if related.size > 0 %} · {{ related.size | escape }}{% endif %}</span>
       {% if related.size > 0 %}
-      <ul>{% for p in related %}<li><a class="link" href="{% if p.doi != "" %}https://doi.org/{{ p.doi }}{% else %}{{ '/publications.html' | relative_url }}#{{ p.thread }}{% endif %}">{{ p.title }}</a> <span class="mono">{{ p.journal }}, {% if p.year != "" %}{{ p.year }}{% else %}{{ p.status | downcase }}{% endif %}</span></li>{% endfor %}</ul>
+      <ul>{% for p in related %}<li><a class="link" href="{% if p.doi != "" %}https://doi.org/{{ p.doi | escape }}{% else %}{{ '/publications.html' | relative_url | escape }}#{{ p.thread | escape }}{% endif %}">{{ p.title | escape }}</a> <span class="mono">{{ p.journal | escape }}, {% if p.year != "" %}{{ p.year | escape }}{% else %}{{ p.status | downcase | escape }}{% endif %}</span></li>{% endfor %}</ul>
       {% else %}
       <p class="theme__soon">Work in progress. Papers will appear here.</p>
       {% endif %}

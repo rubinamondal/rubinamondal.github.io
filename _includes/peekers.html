@@ -1,9 +1,9 @@
 {% comment %} Two flat paper dogs peek in from the edges. Their eyes follow the pointer (dog.js). {% endcomment %}
-<a class="peekers" href="{{ include.href | default: '/contact.html' | relative_url }}">
+<a class="peekers" href="{{ include.href | default: '/contact.html' | relative_url | escape }}">
   <span class="peekers__text">
-    <span class="peekers__kicker mono">{{ include.kicker | default: "The end of the story, for now" }}</span>
-    <span class="peekers__title">{{ include.title | default: "Come and say hello" }}</span>
-    {% if include.cta and include.cta != "" %}<span class="peekers__cta">{{ include.cta }} <span aria-hidden="true">→</span></span>{% endif %}
+    <span class="peekers__kicker mono">{{ include.kicker | default: "The end of the story, for now" | escape }}</span>
+    <span class="peekers__title">{{ include.title | default: "Come and say hello" | escape }}</span>
+    {% if include.cta and include.cta != "" %}<span class="peekers__cta">{{ include.cta | escape }} <span aria-hidden="true">→</span></span>{% endif %}
   </span>
   <svg class="peeker peeker--l" viewBox="0 0 220 260" aria-hidden="true">
     <path class="peeker__body" d="M-40 260 L-40 120 C-10 120 20 112 40 96 L52 18 C54 8 64 8 68 18 L90 70 C108 62 128 62 146 70 L170 22 C174 12 184 14 184 24 L182 104 C196 124 202 150 196 176 C190 204 168 222 140 228 L120 260 Z"/>

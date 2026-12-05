@@ -1,16 +1,16 @@
 {% assign p = include.pub %}
-<li class="pub pub--{{ p.thread }}" data-thread="{{ p.thread }}">
-  <span class="pub__yr">{% if p.year != "" %}{{ p.year }}{% else %}<span aria-hidden="true">—</span>{% endif %}</span>
+<li class="pub pub--{{ p.thread | escape }}" data-thread="{{ p.thread | escape }}">
+  <span class="pub__yr">{% if p.year != "" %}{{ p.year | escape }}{% else %}<span aria-hidden="true">—</span>{% endif %}</span>
   <span class="pub__g">{% include thread-glyph.html thread=p.thread %}</span>
   <div class="pub__body">
-    <p class="pub__t">{{ p.title }}</p>
-    <p class="pub__a">{{ p.authors | replace: "Mondal, R.", "<b>Mondal, R.</b>" }}</p>
-    <p class="pub__j"><i>{{ p.journal }}</i>{% if p.details != "" %}, {{ p.details }}{% endif %}{% if p.status != "" %}<span class="badge">{{ p.status }}</span>{% endif %}</p>
+    <p class="pub__t">{{ p.title | escape }}</p>
+    <p class="pub__a">{{ p.authors | escape | replace: "Mondal, R.", "<b>Mondal, R.</b>" }}</p>
+    <p class="pub__j"><i>{{ p.journal | escape }}</i>{% if p.details != "" %}, {{ p.details | escape }}{% endif %}{% if p.status != "" %}<span class="badge">{{ p.status | escape }}</span>{% endif %}</p>
     <p class="pub__links">
-      {% if p.doi != "" %}<a class="link" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
-      {% if p.pdf != "" %}<a class="link" href="{{ p.pdf }}" target="_blank" rel="noopener">Full text</a>{% endif %}
-      {% if p.data != "" %}<a class="link" href="{{ p.data }}" target="_blank" rel="noopener">Data and code</a>{% endif %}
-      <button class="copy" type="button" data-cite="{{ p.authors }} ({% if p.year != '' %}{{ p.year }}{% else %}{{ p.status | downcase }}{% endif %}). {{ p.title }}. {{ p.journal }}{% if p.details != '' %}, {{ p.details }}{% endif %}.{% if p.doi != '' %} https://doi.org/{{ p.doi }}{% endif %}">Copy citation</button>
+      {% if p.doi != "" %}<a class="link" href="https://doi.org/{{ p.doi | escape }}" target="_blank" rel="noopener">DOI</a>{% endif %}
+      {% if p.pdf != "" %}<a class="link" href="{% include href.html u=p.pdf %}" target="_blank" rel="noopener">Full text</a>{% endif %}
+      {% if p.data != "" %}<a class="link" href="{% include href.html u=p.data %}" target="_blank" rel="noopener">Data and code</a>{% endif %}
+      <button class="copy" type="button" data-cite="{{ p.authors | escape }} ({% if p.year != '' %}{{ p.year | escape }}{% else %}{{ p.status | downcase | escape }}{% endif %}). {{ p.title | escape }}. {{ p.journal | escape }}{% if p.details != '' %}, {{ p.details | escape }}{% endif %}.{% if p.doi != '' %} https://doi.org/{{ p.doi | escape }}{% endif %}">Copy citation</button>
     </p>
   </div>
 </li>

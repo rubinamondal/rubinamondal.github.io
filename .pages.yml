@@ -9,18 +9,23 @@
 media:
   input: assets/images
   output: /assets/images
-  categories: [image]
+  # Photos only. SVG and other file types can carry scripts, so they are added through GitHub, not here.
+  extensions: [webp, jpg, jpeg, png]
   rename: safe
 
 settings:
+  # The raw configuration screen is off, so the editor can't be widened to code files from inside it.
+  # Change this file on GitHub instead.
+  config: false
   content:
     merge: true
   commit:
-    identity: user
+    # "app" keeps editors' personal email addresses out of the public history.
+    identity: app
     templates:
-      update: "Edit {path} in the content editor"
-      create: "Add {path} in the content editor"
-      delete: "Remove {path} in the content editor"
+      update: "Edit {path} in the content editor ({userName})"
+      create: "Add {path} in the content editor ({userName})"
+      delete: "Remove {path} in the content editor ({userName})"
 
 # ------------------------------------------------------------------
 # Reusable boxes
@@ -50,7 +55,10 @@ components:
   url:
     type: string
     label: Link
-    description: A page on this site such as /about.html, a section such as /about.html#story, a full web address, or mailto:{email} for your email.
+    description: A page on this site such as /about.html, a section such as /about.html#story, a full web address starting https://, or mailto:{email} for your email.
+    pattern:
+      regex: '^(/[^/\s]\S*|/|#\S*|https?://\S+|mailto:\S+)?$'
+      message: Start with /, #, https:// or mailto:
   buttons:
     type: object
     label: Buttons
@@ -493,8 +501,8 @@ content:
         description: Where the page lives, such as /about.html. Changing it breaks old links. A new page also needs a line in "Menu" to be found.
         required: true
         pattern:
-          regex: '^/[a-z0-9./_-]*$'
-          message: Start with / and use lower-case letters, numbers, hyphens and dots.
+          regex: '^/([a-z0-9-]+\.html)?$'
+          message: Write it like /outreach.html, using lower-case letters, numbers and hyphens.
       - { name: description, type: text, label: Summary for search engines, description: One or two sentences shown by Google and when the link is shared. }
       - { name: sections, component: sections }
       - { name: layout, type: string, hidden: true, default: builder }
@@ -531,14 +539,20 @@ content:
               - { name: show, type: boolean, label: Show the badge }
               - { name: text, type: string, label: Badge text }
               - { name: detail, type: string, label: Detail after the badge }
-          - { name: email, type: string, label: Email }
+          - name: email
+            type: string
+            label: Email
+            required: true
+            pattern:
+              regex: '^[^@\s?&,;:<>"]+@[^@\s?&,;:<>"]+\.[A-Za-z]{2,}$'
+              message: One plain email address, such as name@example.com
           - name: links
             type: object
             label: Profile links
             list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
             fields:
               - { name: name, type: string, label: Name, required: true }
-              - { name: url, type: string, label: Web address, required: true }
+              - { name: url, type: string, label: Web address, required: true, pattern: { regex: '^https://\S+$', message: Start with https:// } }
               - { name: note, type: string, label: Note, description: Shown under the name on the Contact page. }
           - { name: photo_credit, type: string, label: Photographer, description: "Used wherever a credit says {credit}." }
 
@@ -551,15 +565,17 @@ content:
         fields:
           - { name: title, type: string, label: Menu text, required: true }
           - { name: short, type: string, label: Shorter text for the top bar (optional) }
-          - { name: url, type: string, label: Page address, description: Such as /about.html, required: true }
+          - { name: url, type: string, label: Page address, description: Such as /about.html, required: true, pattern: { regex: '^/([a-z0-9-]+\.html)?(#[a-z0-9-]*)?$', message: A page on this site, such as /about.html } }
           - { name: header, type: boolean, label: Also show in the top bar on wide screens }
 
       - name: site
-        label: Top bar and footer
+        label: Site name, top bar and footer
         icon: LayoutTop
         type: file
         path: _data/site.yml
         fields:
+          - { name: title, type: string, label: Site name, description: Shown in browser tabs after each page title., required: true }
+          - { name: description, type: text, label: Site description, description: Used by search engines when a page has no summary of its own. }
           - name: header_button
             type: object
             label: Button at the right of the top bar
@@ -572,14 +588,6 @@ content:
             label: Footer note
           - { name: tagline, type: string, label: Footer line at the very bottom }
 
-      - name: config
-        label: Site name and description
-        icon: Settings01
-        type: file
-        path: _config.yml
-        fields:
-          - { name: title, type: string, label: Site name, description: Shown in browser tabs after each page title. }
-          - { name: description, type: text, label: Description, description: Used by search engines when a page has no summary of its own. }
 
   - name: records
     label: Lists and records
@@ -599,8 +607,8 @@ content:
           - { name: details, type: string, label: Volume, issue and pages, description: "Such as 268, 106014" }
           - { name: status, type: string, label: Status, description: "Empty for published papers, or for example: Under review" }
           - { name: doi, type: string, label: DOI, description: "Just the DOI, such as 10.1016/j.applanim.2023.106014" }
-          - { name: pdf, type: string, label: Full text link (optional) }
-          - { name: data, type: string, label: Data and code link (optional) }
+          - { name: pdf, type: string, label: Full text link (optional), pattern: { regex: '^(https://\S+|/\S+)?$', message: Start with https:// } }
+          - { name: data, type: string, label: Data and code link (optional), pattern: { regex: '^(https://\S+|/\S+)?$', message: Start with https:// } }
           - name: thread
             type: select
             label: Thread
@@ -671,7 +679,7 @@ content:
                 - { value: both, label: Both }
                 - { value: dogs, label: Dogs }
           - { name: text, type: text, label: Text }
-          - { name: link, type: string, label: Button link (optional) }
+          - { name: link, component: url, label: Button link (optional) }
           - { name: link_text, type: string, label: Button text (optional) }
           - { name: alt, component: alt, label: Description of the collage }
           - name: layers
@@ -693,7 +701,7 @@ content:
                     - { value: cloud, label: Photo cut to a cloud }
                     - { value: tape, label: Tape }
                     - { value: label, label: Typed label }
-              - { name: src, type: image, label: Picture, options: { path: assets/images/plates, extensions: [webp, svg, png, jpg] } }
+              - { name: src, type: image, label: Picture, description: New drawings (.svg) are added through GitHub; photos can be uploaded here., options: { path: assets/images/plates, extensions: [webp, png, jpg, jpeg] } }
               - { name: text, type: string, label: Words (labels only) }
               - { name: x, type: number, label: x }
               - { name: y, type: number, label: y }

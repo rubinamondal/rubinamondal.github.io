@@ -4,21 +4,22 @@
 {% endcomment %}
 {% assign pl = include.plate %}
 {% assign dir = '/assets/images/' %}
-<div class="plate" role="img" aria-label="{{ pl.alt | strip }}">
+<div class="plate" role="img" aria-label="{{ pl.alt | strip | escape }}">
   {% for l in pl.layers %}
-    {% assign first = l.src | slice: 0 %}
-    {% if first == '/' %}{% assign src = l.src | relative_url %}{% else %}
+    {% assign lsrc = l.src | default: '' | remove: "'" | remove: '"' | remove: '(' | remove: ')' | remove: '\\' | remove: ' ' | remove: ';' %}{% assign first = lsrc | slice: 0 %}
+    {% if first == '/' %}{% assign src = lsrc | relative_url %}{% else %}
     {% assign folder = 'plates/' %}{% if l.type == 'paper' or l.type == 'tape' %}{% assign folder = 'papers/' %}{% endif %}
-    {% assign src = dir | append: folder | append: l.src | relative_url %}{% endif %}
-    {% capture pos %}--x:{{ l.x | default: 0 }}%;--y:{{ l.y | default: 0 }}%;--w:{{ l.w | default: 100 }}%;--r:{{ l.r | default: 0 }}deg;--z:{{ l.z | default: 0 }};--i:{{ forloop.index0 }};{% if l.h %}--h:{{ l.h }}%;{% endif %}{% if l.opacity %}opacity:{{ l.opacity }};{% endif %}{% endcapture %}
+    {% assign src = dir | append: folder | append: lsrc | relative_url %}{% endif %}
+    {% assign lx = l.x | default: 0 | plus: 0 %}{% assign ly = l.y | default: 0 | plus: 0 %}{% assign lw = l.w | default: 100 | plus: 0 %}{% assign lr = l.r | default: 0 | plus: 0 %}{% assign lz = l.z | default: 0 | plus: 0 %}{% assign lh = l.h | plus: 0 %}{% assign lo = l.opacity | plus: 0 %}
+    {% capture pos %}--x:{{ lx }}%;--y:{{ ly }}%;--w:{{ lw }}%;--r:{{ lr }}deg;--z:{{ lz }};--i:{{ forloop.index0 }};{% if l.h %}--h:{{ lh }}%;{% endif %}{% if l.opacity %}opacity:{{ lo }};{% endif %}{% endcapture %}
     {% if l.type == 'label' %}
-      <span class="layer layer--label" style="{{ pos }}" aria-hidden="true">{{ l.text }}</span>
+      <span class="layer layer--label" style="{{ pos | escape }}" aria-hidden="true">{{ l.text | escape }}</span>
     {% elsif l.type == 'cloud' %}
-      {% assign mask = dir | append: 'plates/mask-cloud.svg' | relative_url %}<span class="layer layer--cloud" style="{{ pos }}-webkit-mask-image:url('{{ mask }}');mask-image:url('{{ mask }}');background-image:url('{{ src }}')" aria-hidden="true"></span>
+      {% assign mask = dir | append: 'plates/mask-cloud.svg' | relative_url %}<span class="layer layer--cloud" style="{{ pos | escape }}-webkit-mask-image:url('{{ mask | escape }}');mask-image:url('{{ mask | escape }}');background-image:url('{{ src | escape }}')" aria-hidden="true"></span>
     {% elsif l.type == 'frame' %}
-      <span class="layer layer--frame" style="{{ pos }}" aria-hidden="true"><img src="{{ src }}" alt="" loading="lazy" decoding="async"></span>
+      <span class="layer layer--frame" style="{{ pos | escape }}" aria-hidden="true"><img src="{{ src | escape }}" alt="" loading="lazy" decoding="async"></span>
     {% else %}
-      <img class="layer layer--{{ l.type }}{% if l.blend %} is-{{ l.blend }}{% endif %}{% if l.h %} has-h{% endif %}" style="{{ pos }}" src="{{ src }}" alt="" loading="lazy" decoding="async">
+      <img class="layer layer--{{ l.type | escape }}{% if l.blend %} is-{{ l.blend | escape }}{% endif %}{% if l.h %} has-h{% endif %}" style="{{ pos | escape }}" src="{{ src | escape }}" alt="" loading="lazy" decoding="async">
     {% endif %}
   {% endfor %}
 </div>

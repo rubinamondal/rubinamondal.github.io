@@ -1,21 +1,21 @@
 {%- comment -%} The story told in paper collage. The plates themselves are in "Story plates". {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="story" id="{{ s.anchor | default: 'story' }}" aria-labelledby="story-h">
+<section class="story" id="{{ s.anchor | default: 'story' | escape }}" aria-labelledby="story-h">
   <div class="wrap">
     <div class="story__head">
-      {% if s.label and s.label != "" %}<span class="label">{{ s.label }}</span>{% endif %}
-      <h2 id="story-h">{{ s.heading }}</h2>
+      {% if s.label and s.label != "" %}<span class="label">{{ s.label | escape }}</span>{% endif %}
+      <h2 id="story-h">{{ s.heading | escape }}</h2>
     </div>
     <ol class="chapters">
       {% for ch in site.data.plates %}
-      <li class="chapter chapter--{{ ch.thread }}" id="ch-{{ ch.id }}">
+      <li class="chapter chapter--{{ ch.thread | escape }}" id="ch-{{ ch.id | escape }}">
         <div class="chapter__plate">{% include plate.html plate=ch %}</div>
         <div class="chapter__text">
-          <span class="chapter__num" aria-hidden="true">{{ ch.number }}</span>
-          <h3>{{ ch.title }}</h3>
-          <span class="chapter__years mono">{{ ch.years }}</span>
-          <p>{{ ch.text }}</p>
-          {% if ch.link and ch.link != "" %}<a class="btn" href="{% include href.html u=ch.link %}">{{ ch.link_text }}</a>{% endif %}
+          <span class="chapter__num" aria-hidden="true">{{ ch.number | escape }}</span>
+          <h3>{{ ch.title | escape }}</h3>
+          <span class="chapter__years mono">{{ ch.years | escape }}</span>
+          <p>{{ ch.text | escape }}</p>
+          {% if ch.link and ch.link != "" %}<a class="btn" href="{% include href.html u=ch.link %}">{{ ch.link_text | escape }}</a>{% endif %}
         </div>
       </li>
       {% endfor %}

@@ -1,8 +1,8 @@
 {%- comment -%} Two (or more) columns of large text, each with a label and optional buttons. {%- endcomment -%}
 {%- assign s = include.s -%}
-<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap two-col">
-    {% for c in s.columns %}<div>{% if c.label and c.label != "" %}<span class="label">{{ c.label }}</span>{% endif %}<p class="big-p">{% include fmt.html t=c.text md=true %}</p>
+    {% for c in s.columns %}<div>{% if c.label and c.label != "" %}<span class="label">{{ c.label | escape }}</span>{% endif %}<p class="big-p">{% include fmt.html t=c.text md=true %}</p>
       {% include buttons.html buttons=c.buttons wrap="" %}</div>
     {% endfor %}
   </div>

@@ -1,0 +1,3 @@
+{%- comment -%} The email from Profile, cleaned so it can only ever be one plain address. {%- endcomment -%}
+{%- assign zz_e = site.data.profile.email | default: "" | split: "?" | first | split: "&" | first | split: "," | first | split: ";" | first | remove: " " | remove: '"' | remove: "<" | remove: ">" -%}
+{{- zz_e | escape -}}

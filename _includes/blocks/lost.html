@@ -1,9 +1,9 @@
 {%- comment -%} The "page not found" message, with the peeking dogs. {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="lost"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="lost"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap">
-    {% if s.label and s.label != "" %}<span class="label">{{ s.label }}</span>{% endif %}
-    <h1 class="intro__title">{{ s.heading }}</h1>
+    {% if s.label and s.label != "" %}<span class="label">{{ s.label | escape }}</span>{% endif %}
+    <h1 class="intro__title">{{ s.heading | escape }}</h1>
     {% if s.lede and s.lede != "" %}<p class="intro__lede">{% include fmt.html t=s.lede md=true %}</p>{% endif %}
     {% include peekers.html href=s.url kicker=s.kicker title=s.link_text cta=s.button_text %}
   </div>

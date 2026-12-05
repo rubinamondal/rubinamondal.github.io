@@ -71,11 +71,45 @@ Turn off *Published* to keep a page as a draft.
 
 **Change or hide the "Open to Work" badge.** *Profile → The "Open to Work" badge*.
 
+## Rules that keep the site safe
+
+The site checks every save before it goes live. You'll only notice these if you try something unusual:
+
+- **Links** must start with `/`, `#`, `https://`, `http://` or `mailto:`. Anything else (for example a
+  link that starts with `javascript:`) is turned into a dead link, and the editor will refuse to save it.
+- **Text boxes show exactly what you type.** HTML typed into a box appears as text; it doesn't run.
+  Use the shortcuts above for links and underlines.
+- **Uploads are photos only**: `.webp`, `.jpg`, `.jpeg` or `.png`.
+- **The email in Profile** must be one plain address, such as `name@example.com`.
+- The editor's **Configuration** screen is switched off on purpose. Settings live in `.pages.yml` and
+  `_config.yml`, which only the site owner changes, on GitHub.
+
+If a save would publish something unsafe, or the home page goes missing, the build stops and **the live
+site stays as it was**. Nothing broken is ever published.
+
 ## If something goes wrong
 
-Every save is a commit on GitHub, so nothing is ever lost. On github.com, open the repository,
-click **Commits**, open the change, and GitHub shows exactly what changed. A red cross next to a
-commit means the site couldn't build: undo that change in the editor, or ask for help.
+Every save is a commit on GitHub, so nothing is ever lost.
+
+**See what changed.** On github.com, open the repository and click **Commits**. Each save is named after
+the file and the editor who made it. Open one and GitHub shows exactly what changed.
+
+**A red cross next to a commit** means the site didn't build or a safety check stopped it, and the live
+site is still the previous version. Open **Actions**, click the red run, and the step *Check the built site*
+or *Build* says which page and what's wrong. Fix it in the editor and save again.
+
+**Undo a change.** Either:
+
+1. In the editor, put the old words back and save. This is easiest for small changes.
+2. On github.com, open the commit, copy the old text from the left-hand side, and paste it back in the
+   editor. For bigger mix-ups, ask whoever helps with the site to run `git revert <commit>` and push.
+
+**Publish again by hand.** *Actions → Publish the site → Run workflow → Run workflow*. This rebuilds the site
+from `main`.
+
+**If you think someone else has been editing**, or you see a change you didn't make: sign out of Pages CMS
+everywhere, change your GitHub password, check *Settings → Password and authentication* for unknown
+sessions, undo the change, and see `SECURITY.md`.
 
 ## For the curious: where things live in the code
 

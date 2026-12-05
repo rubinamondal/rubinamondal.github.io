@@ -1,22 +1,22 @@
 {%- comment -%} The contact page: a note, the email with a copy button, profile links and a photograph. {%- endcomment -%}
 {%- assign s = include.s -%}{%- assign me = site.data.profile -%}
-<section class="contact"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="contact"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap contact__grid">
     <div class="contact__main">
-      {% if s.label and s.label != "" %}<span class="label">{{ s.label }}</span>{% endif %}
-      <h1 class="contact__h">{{ s.heading }}</h1>
+      {% if s.label and s.label != "" %}<span class="label">{{ s.label | escape }}</span>{% endif %}
+      <h1 class="contact__h">{{ s.heading | escape }}</h1>
       {% if s.note and s.note != "" %}<p class="contact__note">{% include fmt.html t=s.note md=true %}</p>{% endif %}
       <div class="mail">
-        <a class="mail__addr" id="mailAddr" href="mailto:{{ me.email }}">{{ me.email }}</a>
-        <button class="btn" type="button" id="copyMail" data-email="{{ me.email }}">{{ s.copy_text | default: "Copy address" }}</button>
+        <a class="mail__addr" id="mailAddr" href="mailto:{% include email.html %}">{% include email.html %}</a>
+        <button class="btn" type="button" id="copyMail" data-email="{% include email.html %}">{{ s.copy_text | default: "Copy address" | escape }}</button>
       </div>
       {% if s.show_links != false %}<div class="links">
-        {% for l in me.links %}<a href="{{ l.url }}" target="_blank" rel="noopener"><b>{{ l.name }}</b><span>{{ l.note }}</span></a>{% endfor %}
+        {% for l in me.links %}<a href="{% include href.html u=l.url %}" target="_blank" rel="noopener"><b>{{ l.name | escape }}</b><span>{{ l.note | escape }}</span></a>{% endfor %}
       </div>{% endif %}
     </div>
     {% if s.image and s.image != "" %}<figure class="contact__photo">
       {% include photo.html name=s.image alt=s.alt sizes="(min-width: 1024px) 30vw, 80vw" %}
-      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption }}</figcaption>{% endif %}
+      {% if s.caption and s.caption != "" %}<figcaption class="mono"><span aria-hidden="true"></span>{{ s.caption | escape }}</figcaption>{% endif %}
     </figure>{% endif %}
   </div>
 </section>

@@ -1,4 +1,6 @@
-# Words that appear on every page, in the top bar and the footer.
+# Words that appear on every page: the site name, the top bar and the footer.
+title: Rubina Mondal
+description: Rubina Mondal is a behavioural ecologist and animal welfare scientist who studies free-ranging dogs in India. Her doctoral work was on freshwater fish communities.
 header_button:
   text: Get in touch
   url: /contact.html

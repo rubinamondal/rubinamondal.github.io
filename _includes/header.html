@@ -1,15 +1,15 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="hud" id="hud">
   <div class="wrap hud__in">
-    <a class="mark" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name_first }} {{ site.data.profile.name_last }}, home">
+    <a class="mark" href="{{ '/' | relative_url | escape }}" aria-label="{{ site.data.profile.name_first | escape }} {{ site.data.profile.name_last | escape }}, home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-head"/></svg>
-      <span>{{ site.data.profile.name_first }} {{ site.data.profile.name_last }} <small>{{ site.data.profile.title }}</small></span>
+      <span>{{ site.data.profile.name_first | escape }} {{ site.data.profile.name_last | escape }} <small>{{ site.data.profile.title | escape }}</small></span>
     </a>
     <nav class="nav" aria-label="Main">
       {% for item in site.data.navigation %}{% if item.header %}
-      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.short | default: item.title }}</a>
+      <a href="{% include href.html u=item.url %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.short | default: item.title | escape }}</a>
       {% endif %}{% endfor %}
-      {% assign cta = site.data.site.header_button %}{% if cta.text and cta.text != "" %}<a class="nav__cta" href="{% include href.html u=cta.url %}"{% if page.url == cta.url %} aria-current="page"{% endif %}>{{ cta.text }}</a>{% endif %}
+      {% assign cta = site.data.site.header_button %}{% if cta.text and cta.text != "" %}<a class="nav__cta" href="{% include href.html u=cta.url %}"{% if page.url == cta.url %} aria-current="page"{% endif %}>{{ cta.text | escape }}</a>{% endif %}
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu <i aria-hidden="true"><b></b><b></b></i></button>
   </div>
@@ -19,9 +19,9 @@
 </header>
 <div class="sheet" id="sheet" aria-hidden="true">
   <nav aria-label="All pages">
-    <a href="{{ '/' | relative_url }}">{{ site.data.site.home_link | default: "Home" }}</a>
-    {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    <a href="{{ '/' | relative_url | escape }}">{{ site.data.site.home_link | default: "Home" | escape }}</a>
+    {% for item in site.data.navigation %}<a href="{% include href.html u=item.url %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
     {% endfor %}
   </nav>
-  <p>{{ site.data.profile.now }} · {{ site.data.profile.based }}, India</p>
+  <p>{{ site.data.profile.now | escape }} · {{ site.data.profile.based | escape }}, India</p>
 </div>

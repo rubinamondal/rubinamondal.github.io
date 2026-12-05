@@ -1,12 +1,16 @@
 {%- comment -%}
-  Words typed in the editor, with a few shortcuts:
+  Words typed in the editor are escaped first, so HTML typed into a box shows as text and can't run.
+  Then, with a few shortcuts:
   {now} {based} {languages} {email} {credit} {papers} are filled in from Profile and Publications.
   With md=true: *word* underlines a word in marigold (dogs), **word** in river blue (fish),
   and [text](/page.html) makes a link.
 {%- endcomment -%}
-{%- assign me = site.data.profile -%}
-{%- assign n = site.data.publications.size | append: "" -%}
-{%- assign t = include.t | default: "" | replace: "{now}", me.now | replace: "{based}", me.based | replace: "{languages}", me.languages | replace: "{email}", me.email | replace: "{credit}", me.photo_credit | replace: "{papers}", n -%}
+{%- assign zz_me = site.data.profile -%}
+{%- assign zz_now = zz_me.now | escape -%}{%- assign zz_based = zz_me.based | escape -%}{%- assign zz_langs = zz_me.languages | escape -%}{%- assign zz_credit = zz_me.photo_credit | escape -%}
+{%- capture zz_em %}{% include email.html %}{% endcapture -%}
+{%- assign zz_n = site.data.publications.size | append: "" -%}
+{%- assign zz_t = include.t | default: "" | escape | replace: "{now}", zz_now | replace: "{based}", zz_based | replace: "{languages}", zz_langs | replace: "{email}", zz_em | replace: "{credit}", zz_credit | replace: "{papers}", zz_n | replace: "{:", "&#123;:" -%}
 {%- if include.md -%}
-{{- t | markdownify | strip | remove: "<p>" | remove: "</p>" | replace: "<strong>", '<span class="fishword">' | replace: "</strong>", "</span>" | replace: "<a href", '<a class="link" href' -}}
-{%- else -%}{{- t -}}{%- endif -%}
+{%- assign zz_h = zz_t | markdownify | strip | remove: "<p>" | remove: "</p>" | replace: "<strong>", '<span class="fishword">' | replace: "</strong>", "</span>" | replace: "<a href", '<a class="link" href' -%}
+{%- include safe-links.html html=zz_h -%}
+{%- else -%}{{- zz_t -}}{%- endif -%}

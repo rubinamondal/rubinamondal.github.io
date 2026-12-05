@@ -1,15 +1,15 @@
 {%- comment -%} The big question, beside the list of directions (from "Lab directions"). {%- endcomment -%}
 {%- assign s = include.s -%}
-<section class="plan-sec" aria-labelledby="plan-h"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+<section class="plan-sec" aria-labelledby="plan-h"{% if s.anchor and s.anchor != "" %} id="{{ s.anchor | escape }}"{% endif %}>
   <div class="wrap"><div class="plan">
     <div class="plan__q">
-      {% if s.label and s.label != "" %}<span class="label">{{ s.label }}</span>{% endif %}
+      {% if s.label and s.label != "" %}<span class="label">{{ s.label | escape }}</span>{% endif %}
       <p>{% include fmt.html t=s.question md=true %}</p>
     </div>
     <div class="plan__next">
-      <h2 class="label" id="plan-h">{{ s.heading }}</h2>
-      <ol>{% for d in site.data.lab.directions %}<li>{{ d.title }}</li>{% endfor %}</ol>
-      {% if s.link_text and s.link_text != "" %}<a class="link" href="{% include href.html u=s.link_url %}">{{ s.link_text }}</a>{% endif %}
+      <h2 class="label" id="plan-h">{{ s.heading | escape }}</h2>
+      <ol>{% for d in site.data.lab.directions %}<li>{{ d.title | escape }}</li>{% endfor %}</ol>
+      {% if s.link_text and s.link_text != "" %}<a class="link" href="{% include href.html u=s.link_url %}">{{ s.link_text | escape }}</a>{% endif %}
     </div>
   </div></div>
 </section>

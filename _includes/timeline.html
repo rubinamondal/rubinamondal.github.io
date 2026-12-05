@@ -1,13 +1,13 @@
 <div class="path">
   {% for s in site.data.timeline %}
-  <div class="step step--{{ s.thread }}">
-    <div class="step__when">{{ s.when }}</div>
+  <div class="step step--{{ s.thread | escape }}">
+    <div class="step__when">{{ s.when | escape }}</div>
     <span class="step__glyph">{% include thread-glyph.html thread=s.thread %}</span>
     <div class="step__what">
-      <h3>{{ s.title }}</h3>
-      <div class="step__where">{{ s.where }}</div>
-      {% if s.thesis %}<p class="step__thesis">{{ s.thesis }}</p>{% endif %}
-      {% if s.note %}<p>{{ s.note }}</p>{% endif %}
+      <h3>{{ s.title | escape }}</h3>
+      <div class="step__where">{{ s.where | escape }}</div>
+      {% if s.thesis %}<p class="step__thesis">{{ s.thesis | escape }}</p>{% endif %}
+      {% if s.note %}<p>{{ s.note | escape }}</p>{% endif %}
     </div>
   </div>
   {% endfor %}
