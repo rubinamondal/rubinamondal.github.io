@@ -91,7 +91,32 @@ You can still edit any of these on github.com with the pencil icon. Note that th
 file when it saves it, so comments (lines starting with `#`) inside `_data/` files may disappear.
 That's expected.
 
-## Preview on your own computer (optional)
+## Preview on your own computer
 
-Install Ruby, then in this folder run `bundle install` once and `bundle exec jekyll serve`.
-Open http://localhost:4000.
+You can see the site on your own laptop while you edit the files, before anything goes online.
+It's free, needs no GitHub account, and only you can see it.
+
+**First time (about 15 minutes, needs the internet):**
+
+1. Get the website folder: on the repository page on github.com, press **Code → Download ZIP**
+   (no account needed), then unzip it. Or use the ZIP you were sent.
+2. Open the folder and double-click:
+   - on Windows: **Preview website (Windows).bat**. If Windows says "Windows protected your PC",
+     choose *More info → Run anyway*.
+   - on a Mac: **Preview website (Mac).command**. If the Mac says it can't be opened, right-click it,
+     choose *Open*, then *Open* again.
+3. It installs Ruby and the website tools. Answer *Yes* if asked for permission, and on a Mac type your
+   password when asked. When it's ready, your browser opens the site at **http://localhost:4000**.
+
+**Every time after that:** double-click the same file. It starts in a few seconds.
+
+**Editing:** open a file from `pages/` or `_data/` in a plain text editor (Notepad on Windows, or the free
+[Visual Studio Code](https://code.visualstudio.com) on either), change the words, and save. The browser
+page refreshes by itself within a second or two. If the page instead says *The site couldn't be built*,
+the last save has a small mistake (often a missing colon, quote or space at the start of a line). Fix it,
+save, and the site comes back.
+
+**To stop:** close the black (Windows) or Terminal (Mac) window.
+
+The preview is only on your computer. Changes you make here don't go online by themselves: copy them into
+the content editor, or send the changed files to whoever helps with the site.
