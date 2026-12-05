@@ -10,16 +10,19 @@ sections:
     hidden: false
     type: intro
   - text: >-
-      Free-ranging dogs live alongside people across South Asia, yet most of
-      what we know about dog behaviour and welfare comes from pet dogs in the
-      Global North. I want to build a lab that studies free-ranging dogs as a
-      model system in their own right: their natural history, behavioural
-      ecology, physiology and welfare, measured with the care of a field
-      ecologist.
+      Free-ranging dogs are an integral part of the social and ecological
+      landscapes of South Asia and much of the Global South, yet our
+      understanding of canine behaviour, biology and welfare remains
+      disproportionately shaped by research on companion dogs in the Global
+      North. My research envisions free-ranging dogs as a distinct and valuable
+      model system in their own right: examining their physiological
+      adaptations, preferences and agency, and to connect the knowledge to
+      rethink animal welfare within the heterogenous complex shared
+      socio-ecological environments they inhabit. 
     image: /assets/images/photos/p41-campus-1600.webp
     alt: >-
-      On a shaded campus path, a small tan-and-white dog stretches up to sniff a
-      bush beside a cream building with a maroon base.
+      On a shaded campus path, Gablu stretches up to sniff a bush and 'trances'.
+      Photograph by S. Halder
     caption: "IISER Kolkata campus: curiosity, nose first"
     hidden: false
     type: lab-intro
