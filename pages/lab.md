@@ -24,7 +24,7 @@ sections:
     hidden: false
     type: lab-intro
   - label: Directions
-    heading: Four directions for the next five years
+    heading: Research directions
     thread: dogs
     hidden: false
     type: directions
