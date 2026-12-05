@@ -37,8 +37,9 @@ sections:
         buttons: []
       - label: Who I'd like to work with
         text: >-
-          I'd like to hear from students and collaborators who enjoy fieldwork,
-          careful numbers and talking with people, in India and beyond.
+          I'd like to hear from students, collaborators and professionals who
+          enjoy fieldwork, careful numbers and talking with people, in India and
+          beyond.
         buttons:
           - text: Get in touch
             url: /contact.html
