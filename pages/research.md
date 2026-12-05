@@ -15,11 +15,11 @@ sections:
     type: intro
   - label: The question
     question: >-
-      How do free-ranging dogs cope as their lives move between street, shelter
+      How do free-ranging dogs cope as their lives move between streets, shelter
       and home, and what can the people around them do to make those lives
-      better?
-    heading: The next five years
-    link_text: The lab I'm building
+      better in shared ecosystems?
+    heading: ""
+    link_text: The vision and dream
     link_url: /lab.html
     hidden: false
     type: plan
